@@ -254,11 +254,6 @@ applyLang();
   const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 
   // fixed random details
-  const splats = Array.from({ length: 40 }, () => ({
-    x: 16 + rnd() * 44, y: 20 + rnd() * 44,
-    c: ["#2f6fd6", "#ff4f8b", "#ffd23f", "#1b1b22", "#3ac0e6", "#ff8a3d"][(rnd() * 6) | 0],
-    w: 1 + ((rnd() * 2) | 0),
-  }));
   const grain = Array.from({ length: 26 }, () => ({ x: 34 + rnd() * 280, y: 124 + rnd() * 24, w: 6 + rnd() * 26 }));
   const blobs = [{ x: 87, y: 74, s: 3, p: 0 }, { x: 89, y: 64, s: 2, p: 2.1 }, { x: 86, y: 68, s: 2, p: 4.2 }];
 
@@ -281,52 +276,52 @@ applyLang();
   }
 
   function painting() {
-    r(12, 16, 52, 50, "#15111f");          // shadow
-    r(14, 14, 50, 50, "#efe9f2");          // canvas
-    r(14, 14, 50, 1, "#ffffff");
-    // orange sun shape
-    r(26, 34, 22, 16, "#ff8a3d"); r(29, 31, 16, 22, "#ff8a3d"); r(31, 36, 12, 10, "#ffb057");
-    // black scribbles and drips
-    const ink = "#1b1b22";
-    [[20, 22, 18], [24, 26, 22], [34, 30, 16], [22, 40, 26], [30, 46, 20], [40, 24, 3]].forEach(([x, y, w]) => r(x, y, w, 2, ink));
-    [[22, 20, 12], [36, 22, 16], [48, 28, 18], [28, 38, 14]].forEach(([x, y, h]) => r(x, y, 2, h, ink));
-    splats.forEach((s) => r(s.x, s.y, s.w, s.w, s.c));
-    for (let x = 18; x < 62; x += 4) r(x, 54 + ((x * 7) % 6), 1, 6 + ((x * 3) % 5), x % 8 ? "#2f6fd6" : "#ff4f8b");
-    r(52, 58, 8, 2, ink); r(54, 61, 6, 1, ink);  // signature
+    r(12, 16, 42, 38, "#15111f");          // shadow
+    r(14, 14, 40, 36, "#efe9f2");          // canvas
+    r(14, 14, 40, 1, "#ffffff");
+    // orange sun, one dark brush stroke, a few drips
+    r(26, 22, 14, 12, "#ff8a3d"); r(28, 20, 10, 16, "#ff8a3d"); r(30, 24, 6, 6, "#ffb057");
+    r(18, 38, 30, 2, "#1b1b22"); r(42, 19, 2, 12, "#1b1b22");
+    [[20, "#2f6fd6"], [27, "#ff4f8b"], [34, "#2f6fd6"], [45, "#ffd23f"]].forEach(([x, c], k) => r(x, 40, 1, 4 + (k % 3) * 2, c));
   }
 
   function shelf(f) {
     const blk = "#14111c", blk2 = "#221d2e";
     // frame posts and top board
-    r(42, 86, 4, 34, blk); r(108, 86, 4, 34, blk);
-    r(40, 84, 74, 4, blk2); r(40, 88, 74, 2, blk);
-    // wooden triangle stand with glass bulbs and a hanging plant
-    ctx.fillStyle = "#8a5a34";
-    ctx.beginPath(); ctx.moveTo(48, 84); ctx.lineTo(62, 66); ctx.lineTo(76, 84); ctx.lineTo(72, 84); ctx.lineTo(62, 71); ctx.lineTo(52, 84); ctx.closePath(); ctx.fill();
-    r(48, 82, 30, 2, "#a8723f");
-    [[52, 76], [62, 72], [70, 78]].forEach(([x, y]) => {
-      r(x - 3, y, 7, 6, "rgba(200,220,255,0.35)"); r(x - 2, y - 1, 5, 1, "rgba(220,235,255,0.5)");
-      r(x - 2, y + 4, 5, 2, "rgba(120,170,140,0.5)"); px(x - 2, y + 1, "#ffffff");
-    });
-    const leaf = ["#5fbf7a", "#3f8f5c", "#8b5fb0"];
-    [[62, 70, -10, -14], [60, 70, -14, -4], [64, 70, 12, -12], [66, 71, 16, -2], [58, 71, -18, 6], [66, 72, 20, 8], [62, 69, 2, -18]].forEach(([x, y, dx, dy], i) => {
-      const n = Math.max(Math.abs(dx), Math.abs(dy));
-      for (let k = 0; k <= n; k++) {
-        const sway = k > n / 2 ? Math.round(Math.sin(f * 0.25 + i) * 0.6) : 0;
-        px(x + Math.round((dx * k) / n) + sway, y + Math.round((dy * k) / n), leaf[i % 3]);
-      }
+    r(42, 84, 4, 36, blk); r(108, 84, 4, 36, blk);
+    r(40, 78, 74, 4, blk2); r(40, 82, 74, 2, blk);
+    // pothos in a white pot, with a few vines hanging over the edge
+    r(50, 70, 11, 8, "#f2f0f5"); r(49, 69, 13, 2, "#ffffff"); r(50, 76, 11, 2, "#d6d3e0");
+    const leafAt = (x, y, k) => {
+      const sway = k % 2 ? Math.round(Math.sin(f * 0.3 + k) * 0.6) : 0;
+      x += sway;
+      r(x, y, 3, 2, "#4fae6a"); px(x + 1, y - 1, "#4fae6a"); px(x + 1, y + 2, "#2f7d4c"); px(x, y, "#8fd88f");
+    };
+    [[48, 64], [52, 60], [56, 57], [60, 61], [55, 65], [50, 67], [59, 66], [62, 64], [53, 63]].forEach(([x, y], k) => leafAt(x, y, k));
+    [[49, 72], [48, 77], [47, 82], [61, 72], [62, 77]].forEach(([x, y], k) => { r(x + 1, y - 3, 1, 3, "#2f7d4c"); leafAt(x, y, k + 3); });
+    // snake plant in a dark pot
+    r(66, 71, 10, 7, "#3a3546"); r(65, 70, 12, 2, "#4a4458");
+    [[67, 58], [69, 54], [71, 57], [73, 60]].forEach(([x, top]) => {
+      r(x, top, 2, 70 - top, "#3f8f5c"); r(x, top + 2, 1, 68 - top, "#a8c66c"); px(x, top - 1, "#3f8f5c");
+      for (let y = top + 3; y < 69; y += 3) px(x + 1, y, "#2b6b44");
     });
     // lava lamp: silver base, purple glass, moving blobs
-    r(82, 80, 14, 4, "#b8bccd"); r(83, 76, 12, 4, "#d6d9e6");
-    r(84, 58, 10, 18, "#b04fd6"); r(85, 56, 8, 2, "#c46be2"); r(86, 54, 6, 2, "#d6d9e6"); r(87, 52, 4, 2, "#b8bccd");
-    r(84, 58, 2, 18, "#c46be2");
+    r(82, 74, 14, 4, "#b8bccd"); r(83, 70, 12, 4, "#d6d9e6");
+    r(84, 52, 10, 18, "#b04fd6"); r(85, 50, 8, 2, "#c46be2"); r(86, 48, 6, 2, "#d6d9e6"); r(87, 46, 4, 2, "#b8bccd");
+    r(84, 52, 2, 18, "#c46be2");
     blobs.forEach((b) => {
-      const y = 58 + ((Math.sin(f * 0.18 + b.p) + 1) / 2) * (16 - b.s);
+      const y = 52 + ((Math.sin(f * 0.18 + b.p) + 1) / 2) * (16 - b.s);
       r(b.x, y, b.s + 1, b.s, "#ff8a3d"); px(b.x, y, "#ffb057");
     });
-    ctx.fillStyle = "rgba(196,107,226,0.10)"; ctx.fillRect(74, 46, 30, 40);
-    // tiny camera
-    r(98, 78, 8, 6, "#2a2633"); r(100, 76, 3, 2, "#2a2633"); r(101, 80, 3, 3, "#5aa9e6"); px(104, 79, "#e8e2ff");
+    ctx.fillStyle = "rgba(196,107,226,0.10)"; ctx.fillRect(74, 40, 30, 40);
+    // headphones hanging from a hook on the wall
+    r(105, 48, 3, 2, "#121019"); px(106, 50, "#121019");
+    const band = "#2a2633";
+    [[101, 60], [101, 57], [102, 55], [103, 53], [104, 52], [105, 51], [106, 51], [107, 51], [108, 52], [109, 53], [110, 55], [111, 57], [111, 60]].forEach(([x, y]) => r(x, y, 2, 2, band));
+    px(104, 51, "#4a4458"); px(105, 50, "#4a4458");
+    r(99, 60, 5, 9, band); r(110, 60, 5, 9, band);
+    r(103, 61, 1, 7, "#4a4458"); r(110, 61, 1, 7, "#4a4458");
+    r(100, 62, 2, 4, "#ff6f91"); r(112, 62, 2, 4, "#ff6f91");
   }
 
   function desk(f) {
@@ -336,21 +331,62 @@ applyLang();
     r(30, 120, 290, 1, "#2e2840");
     r(30, 150, 290, 4, "#100d17"); r(34, 154, 6, 26, "#100d17"); r(306, 154, 6, 26, "#100d17");
     // lower shelf glow from the led strip under the top shelf
-    ctx.fillStyle = "rgba(255,226,170,0.20)"; ctx.fillRect(46, 90, 62, 30);
-    r(46, 90, 62, 1, "#ffe2aa");
-    // things under the shelf
+    ctx.fillStyle = "rgba(255,226,170,0.20)"; ctx.fillRect(46, 84, 62, 36);
+    r(46, 84, 62, 1, "#ffe2aa");
     // city skyline figurine
-    r(48, 116, 16, 3, "#9ea3b8");
-    [[49, 108, 2], [52, 104, 2], [55, 110, 3], [59, 106, 2], [62, 111, 2]].forEach(([x, y, w]) => r(x, y, w, 116 - y, "#c9cde0"));
-    px(52, 103, "#c9cde0");
+    r(47, 116, 12, 3, "#9ea3b8");
+    [[48, 108, 2], [50, 103, 2], [53, 110, 2], [56, 106, 2]].forEach(([x, y, w]) => r(x, y, w, 116 - y, "#c9cde0"));
+    px(50, 102, "#c9cde0");
     // cactus in white pot
-    r(66, 110, 12, 10, "#f2f0f5"); r(65, 109, 14, 2, "#ffffff");
-    r(68, 98, 8, 11, "#7fae6a"); r(69, 96, 6, 2, "#7fae6a"); r(70, 95, 4, 1, "#9fce86");
-    for (let y = 97; y < 108; y += 2) { px(68, y, "#e9f2d8"); px(75, y + 1, "#e9f2d8"); px(71, y, "#5d8a4c"); }
-    // three little figurines
-    [[82, "#ffb03a", "#f2d27a"], [86, "#ff5a4a", "#2a2633"], [90, "#e8483a", "#f6d0a0"]].forEach(([x, body, head]) => {
-      r(x, 112, 3, 8, body); r(x, 108, 3, 4, head); px(x + 1, 107, head);
-    });
+    r(60, 110, 12, 10, "#f2f0f5"); r(59, 109, 14, 2, "#ffffff");
+    r(62, 98, 8, 11, "#7fae6a"); r(63, 96, 6, 2, "#7fae6a"); r(64, 95, 4, 1, "#f0a050");
+    for (let y = 97; y < 108; y += 2) { px(62, y, "#e9f2d8"); px(69, y + 1, "#e9f2d8"); px(65, y, "#5d8a4c"); }
+    // black bar with three figures stacked on it: Naruto, Luffy and Cartman
+    r(81, 85, 3, 35, "#0e0c14");
+    const figs = {
+      Y: "#ffd23f", G: "#9aa0ae", g: "#5d6272", S: "#f6d0a0", b: "#3a8ee6", O: "#ff8a2a", K: "#26222e",
+      T: "#e2c27a", R: "#e0403a", W: "#ffffff", B: "#3a62c8", C: "#3ac0e6", y: "#ffe066", k: "#111111",
+    };
+    const sprite = (rows, x, y) => rows.forEach((row, dy) => [...row].forEach((ch, dx) => { if (figs[ch]) px(x + dx, y + dy, figs[ch]); }));
+    sprite([
+      ".Y.Y..Y.Y.",
+      "YYYYYYYYYY",
+      "YGGGgGGGGY",
+      "YSSSSSSSSY",
+      ".SbSSSSbS.",
+      ".SSSSSSSS.",
+      "..OKKKKO..",
+      "GSOKKKKOS.",
+      "..OOOOOO..",
+      "..OO..OO..",
+      "..KK..KK..",
+    ], 77, 86);
+    sprite([
+      "...TTTT...",
+      "..TRRRRT..",
+      "TTTTTTTTTT",
+      ".KSSSSSSK.",
+      ".SkSSSSkS.",
+      ".SSWWWWSS.",
+      "..RRSSRR..",
+      ".SRRSSRRS.",
+      "..yyyyyy..",
+      "..BBBBBB..",
+      "..SS..SS..",
+    ], 77, 97);
+    sprite([
+      "....yy....",
+      "..CCCCCC..",
+      ".CCCCCCCC.",
+      ".yyyyyyyy.",
+      ".SWWSSWWS.",
+      ".SWkSSkWS.",
+      ".SSSSSSSS.",
+      "RRRRRRRRRR",
+      "RRRRkRRRRR",
+      "RRRRRRRRRR",
+      ".RRRRRRRR.",
+    ], 77, 108);
     // mac mini
     r(94, 114, 14, 6, "#c9ccd8"); r(94, 114, 14, 1, "#e6e8f0"); r(95, 118, 2, 1, "#7d8096");
     // light bar above the monitor and its warm light
@@ -381,41 +417,46 @@ applyLang();
     [["#ff4f8b", 282, 96], ["#ffd23f", 285, 98], ["#ff8a3d", 288, 94], ["#3ac0e6", 291, 99], ["#7dff9a", 294, 97], ["#f2f2f7", 297, 92]].forEach(([c, x, y]) => {
       r(x, y, 2, 108 - y, c); px(x, y - 1, "#1b1b22");
     });
-    // postcard with the Cuban flag
-    r(220, 62, 26, 20, "#f4d35e"); r(221, 63, 24, 18, "#fbe38a");
-    for (let i = 0; i < 5; i++) r(223, 65 + i * 2, 20, 2, i % 2 ? "#f2f2f7" : "#2449a8");
-    ctx.fillStyle = "#d92c3a";
-    ctx.beginPath(); ctx.moveTo(223, 65); ctx.lineTo(231, 70); ctx.lineTo(223, 75); ctx.closePath(); ctx.fill();
-    px(225, 70, "#ffffff");
-    r(223, 77, 12, 2, "#d92c3a"); r(236, 77, 7, 2, "#2449a8");
   }
 
   function screen(f) {
     const x0 = 124, y0 = 66, w = 82, h = 46;
-    // wallpaper: sunset sky, bridge and sea
-    const sky = ["#2f3c7a", "#5a4a92", "#9a5aa0", "#e07a8c", "#f6b07a"];
-    sky.forEach((c, i) => r(x0, y0 + i * 6, w, 6, c));
-    r(x0, y0 + 30, w, 16, "#2b4f86");
-    for (let i = 0; i < 6; i++) r(x0 + ((i * 17 + f * 2) % w), y0 + 33 + i * 2, 6, 1, "#6f9bd1");
-    // bridge
-    const red = "#d0493a";
-    r(x0 + 18, y0 + 8, 3, 26, red); r(x0 + 58, y0 + 8, 3, 26, red);
-    r(x0 + 4, y0 + 26, 76, 2, red);
-    // main cable between the towers and side cables to the shore
-    for (let x = 0; x <= 40; x++) {
-      const t = (x - 20) / 20;
-      px(x0 + 19 + x, y0 + 9 + Math.round(15 * (1 - t * t) * 0 + 15 * (1 - Math.abs(t)) * 0 + 15 - 15 * t * t), red);
-    }
-    for (let x = 0; x <= 15; x++) { px(x0 + 4 + x, y0 + 24 - x, red); px(x0 + 76 - x, y0 + 24 - x, red); }
-    // a small browser window showing this portfolio
-    r(x0 + 30, y0 + 4, 32, 22, "#1b1530"); r(x0 + 30, y0 + 4, 32, 2, "#3a3156");
-    px(x0 + 31, y0 + 4, "#ff6f91"); px(x0 + 33, y0 + 4, "#ffd38a");
-    r(x0 + 41, y0 + 9, 10, 13, "#2e2745"); r(x0 + 44, y0 + 10, 4, 4, "#f0bc98"); r(x0 + 44, y0 + 10, 4, 1, "#281e30");
-    r(x0 + 43, y0 + 16, 6, 1, "#ece6ff"); r(x0 + 43, y0 + 19, 6, 2, "#ff6f91");
-    if (f % 4 < 2) r(x0 + 52, y0 + 16, 1, 3, "#ece6ff");
-    // dock
-    r(x0 + 22, y0 + 42, 38, 3, "rgba(30,26,40,0.7)");
-    for (let i = 0; i < 9; i++) px(x0 + 24 + i * 4, y0 + 43, ["#ff6f91", "#5aa9e6", "#ffd38a", "#7dff9a"][i % 4]);
+    r(x0, y0, w, h, "#0b0a12");
+    // editor window
+    r(x0 + 3, y0 + 3, w - 6, h - 6, "#15121f");
+    r(x0 + 3, y0 + 3, w - 6, 4, "#221d33");
+    px(x0 + 5, y0 + 4, "#ff6f91"); px(x0 + 7, y0 + 4, "#ffd38a"); px(x0 + 9, y0 + 4, "#7dff9a");
+    r(x0 + 14, y0 + 4, 16, 3, "#15121f"); r(x0 + 16, y0 + 5, 10, 1, "#8f86b0");
+    const col = { k: "#ff6f91", f: "#5aa9e6", s: "#ffd38a", p: "#8f86b0", v: "#e8e2ff", c: "#5f5880", n: "#b48cff" };
+    const code = [
+      [[0, "c", 22]],
+      [[0, "k", 5], [6, "v", 7], [14, "p", 1], [16, "s", 14]],
+      [[0, "k", 8], [9, "f", 9], [19, "p", 3]],
+      [[4, "k", 5], [10, "v", 6], [17, "p", 1], [19, "f", 8], [28, "p", 2]],
+      [[4, "v", 6], [11, "p", 1], [12, "f", 5], [18, "p", 1], [19, "s", 10], [30, "p", 2]],
+      [[4, "k", 2], [7, "p", 1], [8, "v", 5], [14, "p", 1], [16, "n", 2], [18, "p", 2]],
+      [[8, "f", 7], [15, "p", 1], [16, "v", 8], [25, "p", 2]],
+      [[4, "p", 1]],
+      [[0, "p", 1]],
+      [[0, "f", 9], [9, "p", 3]],
+    ];
+    const total = code.reduce((a, l) => a + l.reduce((b, t) => b + t[2], 0), 0);
+    let left = reduce ? total : (f * 3) % (total + 36);
+    let cx = x0 + 10, cy = y0 + 10;
+    code.forEach((line, i) => {
+      const y = y0 + 10 + i * 3;
+      r(x0 + 5, y, 2, 1, "#3a3352");            // line number
+      line.forEach(([dx, c, len]) => {
+        if (left <= 0) return;
+        const n = Math.min(len, left);
+        r(x0 + 10 + dx, y, n, 1, col[c]);
+        left -= n;
+        cx = x0 + 10 + dx + n + 1; cy = y;
+      });
+    });
+    if (f % 4 < 2) r(cx, cy - 1, 1, 3, "#ece6ff");  // blinking cursor
+    // status bar
+    r(x0 + 3, y0 + h - 5, w - 6, 2, "#2a2240"); r(x0 + 5, y0 + h - 5, 8, 2, "#5aa9e6");
   }
 
   function draw(f) {
