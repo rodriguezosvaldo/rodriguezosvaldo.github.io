@@ -1,48 +1,54 @@
 /* ============================================================
    Osvaldo Rodriguez Garcia · pixel portfolio
-   Edit the three lists below to update the site:
+   Edit the lists below to update the site:
      CONTACT  - your links
      PROJECTS - your main projects (empty for now)
-     SKILLS   - your skills
+     SKILLS   - technical skills
+     SOFT     - soft skills and languages
    ============================================================ */
 
 // ---------- 1. Contact links (leave "" to hide a button) ----------
 const CONTACT = {
   github: "https://github.com/rodriguezosvaldo",
-  linkedin: "", // e.g. "https://www.linkedin.com/in/your-name"
-  email: "",    // e.g. "you@example.com"
-  resume: "",   // e.g. "assets/resume.pdf"
+  linkedin: "https://www.linkedin.com/in/rodriguezosvaldo/",
+  email: "rodriguezosvaldo.jobs@gmail.com",
+  resume: "", // e.g. "assets/resume.pdf"
 };
 
 // ---------- 2. Projects ----------
 // Add one object per project. Example:
 // {
-//   title: { en: "Drone Dock Optimizer", es: "Optimizador de bases de drones" },
-//   description: { en: "Short description...", es: "Descripción corta..." },
-//   tags: ["Python", "Optimization"],
-//   image: "assets/projects/drone.png",   // optional
+//   title: { en: "Solvio", es: "Solvio" },
+//   description: { en: "Personal finance app...", es: "App de finanzas personales..." },
+//   tags: ["React", "Supabase"],
+//   image: "assets/projects/solvio.png",            // optional
 //   repo: "https://github.com/rodriguezosvaldo/...", // optional
-//   demo: "https://...",                   // optional
+//   demo: "https://...",                             // optional
 // },
 const PROJECTS = [];
 const EMPTY_SLOTS = 3; // placeholder cards shown while PROJECTS is empty
 
 // ---------- 3. Skills ----------
 const SKILLS = [
-  { name: "Python", icon: "🐍", group: "lang" },
   { name: "JavaScript", icon: "{ }", group: "lang" },
-  { name: "HTML & CSS", icon: "</>", group: "lang" },
-  { name: "C / C++", icon: "⚙", group: "lang" },
-  { name: "MATLAB", icon: "∑", group: "lang" },
-  { name: "Computer Vision", icon: "◉", group: "ai" },
-  { name: "Machine Learning", icon: "✦", group: "ai" },
-  { name: "Data Cleaning", icon: "▤", group: "data" },
-  { name: "Optimization", icon: "⌖", group: "data" },
-  { name: "ESP32 / IoT", icon: "⚡", group: "hw" },
-  { name: "3D Printing", icon: "▦", group: "hw" },
-  { name: "Git & GitHub", icon: "⎇", group: "tools" },
-  { name: "Project Management", icon: "⚑", group: "lead" },
-  { name: "HVAC Systems", icon: "❄", group: "lead" },
+  { name: "HTML", icon: "</>", group: "lang" },
+  { name: "CSS", icon: "#", group: "lang" },
+  { name: "Tailwind CSS", icon: "~", group: "fw" },
+  { name: "React", icon: "⚛", group: "fw" },
+  { name: "Python", icon: "◆", group: "lang" },
+  { name: "Pandas", icon: "▤", group: "data" },
+  { name: "SQL", icon: "▦", group: "data" },
+  { name: "Git", icon: "⎇", group: "tools" },
+  { name: "GitHub", icon: "★", group: "tools" },
+];
+const SOFT = [
+  { en: "Problem Solving", es: "Resolución de problemas" },
+  { en: "Team Collaboration", es: "Trabajo en equipo" },
+  { en: "Leadership", es: "Liderazgo" },
+  { en: "Initiative", es: "Iniciativa" },
+  { en: "Time Management", es: "Gestión del tiempo" },
+  { en: "Spanish (native)", es: "Español (nativo)" },
+  { en: "English", es: "Inglés" },
 ];
 
 // ---------- Translations ----------
@@ -50,40 +56,43 @@ const I18N = {
   en: {
     "nav.about": "About", "nav.experience": "Experience", "nav.projects": "Projects",
     "nav.skills": "Skills", "nav.contact": "Contact",
-    "hero.role": "Computer Science Student · AI & Automation Developer",
+    "hero.role": "Computer Science Student · Software Developer",
     "hero.tag": "From building hotels to building software.",
     "hero.cta1": "View projects", "hero.cta2": "Contact me",
     "about.title": "About me",
-    "about.p1": "I'm a mechanical engineer turned software developer. I spent about five years working as a construction site manager and HVAC specialist in Cuba, leading projects such as the Iberostar Coral Esmeralda hotel.",
-    "about.p2": "Today I'm pursuing a Bachelor of Arts in Computer Science at the University of Louisville. I build automation tools and AI models for industrial 3D printers, and I do research on drone deployment for emergency response.",
-    "about.p3": "I'm most interested in computer science and artificial intelligence, and I bring the planning and leadership habits I learned on construction sites to every project.",
-    "exp.title": "Experience", "exp.now": "Current",
+    "about.p1": "I'm a detail-oriented professional with a background in mechanical engineering, construction management and HVAC, now moving into software development.",
+    "about.p2": "In Cuba I spent about five years managing construction sites and HVAC work, including the Iberostar Coral Esmeralda hotel and the Havana Cruise Terminal. Today I study Computer Science at the University of Louisville, build automation systems for industrial 3D printers at LARRI, and research drone deployment for emergency response.",
+    "about.p3": "I have experience in web development, data analytics and research, and I bring the planning and leadership I learned on construction sites to every project.",
+    "exp.title": "Experience", "exp.inprogress": "In progress",
     "exp.ge.role": "Digital Technology Intern", "exp.ge.when": "Starting Jan 2027",
     "exp.ge.desc": "Accepted into the Digital Technology internship program.",
-    "exp.larri.role": "Student Assistant", "exp.larri.org": "LARRI · University of Louisville",
-    "exp.larri.b1": "Build automation tools for industrial 3D printers that print parts for rapidly assembled shelters.",
-    "exp.larri.b2": "Develop an AI model that detects print failures automatically.",
+    "exp.larri.role": "Student Assistant", "exp.larri.when": "May 2026 – Present",
+    "exp.larri.b1": "Developing algorithms and automation systems to optimize the performance and reliability of industrial 3D printing processes.",
+    "exp.larri.b2": "Building an AI model that detects print failures automatically.",
     "exp.daso.role": "Undergraduate Researcher", "exp.daso.org": "DASO Lab & MetroSafe · University of Louisville",
-    "exp.daso.b1": "Drone deployment optimization for emergency response in Louisville.",
-    "exp.daso.b2": "Processed and cleaned real EMS data for an out-of-hospital cardiac arrest (OHCA) study.",
-    "exp.speech.role": "Research Assistant", "exp.speech.when": "Spring 2026",
-    "exp.speech.org": "Child-directed speech study",
-    "exp.speech.desc": "Analyzed LENA transcription files and adapted a MATLAB extraction script for a study of caregivers' speech to children with and without hearing loss.",
-    "exp.cuba.role": "Construction Site Manager & HVAC Specialist", "exp.cuba.when": "~5 years",
-    "exp.cuba.org": "Cuba",
-    "exp.cuba.desc": "Managed construction sites and HVAC installations, including the Iberostar Coral Esmeralda hotel project.",
-    "edu.title": "Education & Awards",
-    "edu.uofl.deg": "B.A. in Computer Science", "edu.inprogress": "In progress",
-    "edu.mech.deg": "Mechanical Engineering", "edu.mech.org": "University degree · Cuba",
-    "edu.codeyou.deg": "Web Development",
-    "edu.codeyou.desc": "Team project: LouCares, a web app that connects people experiencing homelessness with shelters and resources through NGO partners.",
+    "exp.daso.b1": "Drones as first responders for EMS.",
+    "exp.daso.b2": "Optimization of drone deployment for emergency response.",
+    "exp.geop.role": "Manufacturing Operator", "exp.geop.when": "Nov 2023 – Jul 2025",
+    "exp.hvac.role": "HVAC Specialist", "exp.hvac.when": "Sep 2020 – Jul 2022",
+    "exp.hvac.b1": "Repaired the main A/C system at Camagüey's principal hospital, restoring capacity from 70% to 95% after a 3-month outage.",
+    "exp.hvac.b2": "Built an Excel-based system for accountability, client tracking and resource allocation, improving efficiency by 20%.",
+    "exp.site.role": "Construction Site Manager", "exp.site.when": "May 2017 – Sep 2020",
+    "exp.site.b1": "Led on-site updates to HVAC design drawings during construction of the Iberostar Coral Esmeralda hotel in Cayo Cruz, cutting execution time by two months and saving an estimated $200,000.",
+    "exp.site.b2": "Led the execution of Terminal 2 at the Havana Cruise Terminal, delivering the foundation phase four months ahead of schedule.",
+    "exp.site.b3": "Worked with French company Bouygues Construction on a study of the terminal's foundation piles, helping finish the structural assessment in record time.",
+    "edu.title": "Education",
+    "edu.uofl.deg": "Bachelor of Arts in Computer Science", "edu.uofl.when": "Jan 2025 – Present",
+    "edu.jctc.deg": "Associate of Science, Computer and Information Technology", "edu.jctc.when": "Jun 2023 – Dec 2025",
+    "edu.mech.deg": "Bachelor of Applied Science, Mechanical Engineering", "edu.mech.when": "Sep 2010 – May 2016",
     "edu.ford.deg": "Ford Philanthropy Scholarship", "edu.ford.desc": "STEM scholarship, 2026.",
+    "cert.title": "Certifications", "cert.web": "Web Development",
+    "cert.web.desc": "Team project LouCares: a website that helps people in need find shelters, food banks and other essential resources.",
     "proj.title": "Projects", "proj.sub": "My main projects will appear here soon.",
     "proj.empty.title": "Empty slot", "proj.empty.desc": "A new project is loading...",
     "proj.code": "Code", "proj.demo": "Demo",
-    "skills.title": "Skills",
-    "skills.group.lang": "language", "skills.group.ai": "AI", "skills.group.data": "data",
-    "skills.group.hw": "hardware", "skills.group.tools": "tools", "skills.group.lead": "engineering",
+    "skills.title": "Skills", "skills.soft": "Soft skills & languages",
+    "skills.group.lang": "language", "skills.group.fw": "framework", "skills.group.data": "data",
+    "skills.group.tools": "tools",
     "contact.title": "Contact",
     "contact.p": "Want to work together or talk about a project? Find me here:",
     "contact.resume": "Resume",
@@ -92,40 +101,43 @@ const I18N = {
   es: {
     "nav.about": "Sobre mí", "nav.experience": "Experiencia", "nav.projects": "Proyectos",
     "nav.skills": "Habilidades", "nav.contact": "Contacto",
-    "hero.role": "Estudiante de Ciencias de la Computación · Desarrollo de IA y automatización",
+    "hero.role": "Estudiante de Ciencias de la Computación · Desarrollador de software",
     "hero.tag": "De construir hoteles a construir software.",
     "hero.cta1": "Ver proyectos", "hero.cta2": "Contáctame",
     "about.title": "Sobre mí",
-    "about.p1": "Soy ingeniero mecánico y ahora desarrollador de software. Trabajé cerca de cinco años como jefe de obra y especialista en climatización (HVAC) en Cuba, dirigiendo proyectos como el hotel Iberostar Coral Esmeralda.",
-    "about.p2": "Hoy estudio una Licenciatura en Ciencias de la Computación en la Universidad de Louisville. Desarrollo herramientas de automatización y modelos de IA para impresoras 3D industriales, e investigo el despliegue de drones para emergencias.",
-    "about.p3": "Lo que más me interesa es la computación y la inteligencia artificial, y aplico en cada proyecto la planificación y el liderazgo que aprendí en las obras.",
-    "exp.title": "Experiencia", "exp.now": "Actual",
+    "about.p1": "Soy un profesional detallista con formación en ingeniería mecánica, dirección de obras y climatización (HVAC), y ahora me dedico al desarrollo de software.",
+    "about.p2": "En Cuba trabajé cerca de cinco años dirigiendo obras y proyectos de climatización, entre ellos el hotel Iberostar Coral Esmeralda y la Terminal de Cruceros de La Habana. Hoy estudio Ciencias de la Computación en la Universidad de Louisville, desarrollo sistemas de automatización para impresoras 3D industriales en LARRI e investigo el despliegue de drones para emergencias.",
+    "about.p3": "Tengo experiencia en desarrollo web, análisis de datos e investigación, y aplico en cada proyecto la planificación y el liderazgo que aprendí en las obras.",
+    "exp.title": "Experiencia", "exp.inprogress": "En curso",
     "exp.ge.role": "Pasante de Tecnología Digital", "exp.ge.when": "Desde ene 2027",
     "exp.ge.desc": "Aceptado en el programa de pasantías de Tecnología Digital.",
-    "exp.larri.role": "Asistente estudiantil", "exp.larri.org": "LARRI · Universidad de Louisville",
-    "exp.larri.b1": "Desarrollo herramientas de automatización para impresoras 3D industriales que imprimen piezas para refugios de montaje rápido.",
+    "exp.larri.role": "Asistente estudiantil", "exp.larri.when": "May 2026 – Actual",
+    "exp.larri.b1": "Desarrollo algoritmos y sistemas de automatización para mejorar el rendimiento y la fiabilidad de procesos de impresión 3D industrial.",
     "exp.larri.b2": "Desarrollo un modelo de IA que detecta fallos de impresión automáticamente.",
     "exp.daso.role": "Investigador de pregrado", "exp.daso.org": "DASO Lab y MetroSafe · Universidad de Louisville",
-    "exp.daso.b1": "Optimización del despliegue de drones para respuesta a emergencias en Louisville.",
-    "exp.daso.b2": "Procesé y limpié datos reales de emergencias médicas (EMS) para un estudio de paro cardíaco extrahospitalario (OHCA).",
-    "exp.speech.role": "Asistente de investigación", "exp.speech.when": "Primavera 2026",
-    "exp.speech.org": "Estudio sobre el habla dirigida a niños",
-    "exp.speech.desc": "Analicé archivos de transcripción LENA y adapté un script de extracción en MATLAB para un estudio del habla de cuidadores con niños con y sin pérdida auditiva.",
-    "exp.cuba.role": "Jefe de obra y especialista en HVAC", "exp.cuba.when": "~5 años",
-    "exp.cuba.org": "Cuba",
-    "exp.cuba.desc": "Dirigí obras de construcción e instalaciones de climatización, incluido el proyecto del hotel Iberostar Coral Esmeralda.",
-    "edu.title": "Educación y reconocimientos",
-    "edu.uofl.deg": "Licenciatura en Ciencias de la Computación", "edu.inprogress": "En curso",
-    "edu.mech.deg": "Ingeniería Mecánica", "edu.mech.org": "Título universitario · Cuba",
-    "edu.codeyou.deg": "Desarrollo web",
-    "edu.codeyou.desc": "Proyecto en equipo: LouCares, una app web que conecta a personas sin hogar con albergues y recursos a través de ONG aliadas.",
+    "exp.daso.b1": "Drones como primera respuesta para emergencias médicas (EMS).",
+    "exp.daso.b2": "Optimización del despliegue de drones para respuesta a emergencias.",
+    "exp.geop.role": "Operador de manufactura", "exp.geop.when": "Nov 2023 – Jul 2025",
+    "exp.hvac.role": "Especialista en HVAC", "exp.hvac.when": "Sep 2020 – Jul 2022",
+    "exp.hvac.b1": "Reparé el sistema principal de aire acondicionado del hospital provincial de Camagüey y llevé su capacidad del 70% al 95% tras 3 meses fuera de servicio.",
+    "exp.hvac.b2": "Creé un sistema en Excel para control, seguimiento de clientes y asignación de recursos, que mejoró la eficiencia un 20%.",
+    "exp.site.role": "Jefe de obra", "exp.site.when": "May 2017 – Sep 2020",
+    "exp.site.b1": "Dirigí en obra los cambios a los planos de climatización durante la construcción del hotel Iberostar Coral Esmeralda en Cayo Cruz, reduciendo la ejecución en dos meses y ahorrando unos $200,000.",
+    "exp.site.b2": "Dirigí la ejecución de la Terminal 2 de la Terminal de Cruceros de La Habana y entregué la fase de cimentación cuatro meses antes de lo previsto.",
+    "exp.site.b3": "Colaboré con la empresa francesa Bouygues Construction en un estudio de los pilotes de cimentación de la terminal, y terminamos la evaluación estructural en tiempo récord.",
+    "edu.title": "Educación",
+    "edu.uofl.deg": "Licenciatura en Ciencias de la Computación (B.A.)", "edu.uofl.when": "Ene 2025 – Actual",
+    "edu.jctc.deg": "Asociado en Ciencias, Tecnología Informática", "edu.jctc.when": "Jun 2023 – Dic 2025",
+    "edu.mech.deg": "Ingeniería Mecánica", "edu.mech.when": "Sep 2010 – May 2016",
     "edu.ford.deg": "Beca Ford Philanthropy", "edu.ford.desc": "Beca STEM, 2026.",
+    "cert.title": "Certificaciones", "cert.web": "Desarrollo web",
+    "cert.web.desc": "Proyecto en equipo LouCares: un sitio que ayuda a personas necesitadas a encontrar albergues, bancos de alimentos y otros recursos esenciales.",
     "proj.title": "Proyectos", "proj.sub": "Muy pronto aquí estarán mis proyectos principales.",
     "proj.empty.title": "Espacio libre", "proj.empty.desc": "Cargando un nuevo proyecto...",
     "proj.code": "Código", "proj.demo": "Demo",
-    "skills.title": "Habilidades",
-    "skills.group.lang": "lenguaje", "skills.group.ai": "IA", "skills.group.data": "datos",
-    "skills.group.hw": "hardware", "skills.group.tools": "herramientas", "skills.group.lead": "ingeniería",
+    "skills.title": "Habilidades", "skills.soft": "Habilidades blandas e idiomas",
+    "skills.group.lang": "lenguaje", "skills.group.fw": "framework", "skills.group.data": "datos",
+    "skills.group.tools": "herramientas",
     "contact.title": "Contacto",
     "contact.p": "¿Quieres trabajar conmigo o hablar de un proyecto? Encuéntrame aquí:",
     "contact.resume": "Currículum",
@@ -188,6 +200,12 @@ function renderSkills() {
     </div>`).join("");
 }
 
+function renderSoft() {
+  const box = document.getElementById("softGrid");
+  if (!box) return;
+  box.innerHTML = SOFT.map((x) => `<span class="pixel-box chip">${escapeHtml(pick(x))}</span>`).join("");
+}
+
 function renderContact() {
   const box = document.getElementById("contactLinks");
   if (!box) return;
@@ -195,6 +213,7 @@ function renderContact() {
   if (CONTACT.github) links.push(`<a class="btn btn-primary" href="${escapeHtml(CONTACT.github)}" target="_blank" rel="noopener">GitHub</a>`);
   if (CONTACT.linkedin) links.push(`<a class="btn" href="${escapeHtml(CONTACT.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`);
   if (CONTACT.email) links.push(`<a class="btn" href="mailto:${escapeHtml(CONTACT.email)}">Email</a>`);
+  if (CONTACT.email) links.push(`<p class="contact-mail">${escapeHtml(CONTACT.email)}</p>`);
   if (CONTACT.resume) links.push(`<a class="btn" href="${escapeHtml(CONTACT.resume)}" target="_blank" rel="noopener">${t("contact.resume")}</a>`);
   box.innerHTML = links.join("");
 }
@@ -207,6 +226,7 @@ function applyLang() {
   });
   renderProjects();
   renderSkills();
+  renderSoft();
   renderContact();
 }
 
@@ -219,7 +239,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
 applyLang();
 
 /* ============================================================
-   Pixel scene: a night-time study room, drawn at 320x180
+   Pixel scene: Osvaldo's desk at night, drawn at 320x180
    and scaled up with crisp pixels.
    ============================================================ */
 (function scene() {
@@ -227,205 +247,186 @@ applyLang();
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
   const W = 320, H = 180;
+  const r = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(x | 0, y | 0, w | 0, h | 0); };
+  const px = (x, y, c) => r(x, y, 1, 1, c);
 
-  const C = {
-    wallTop: "#2a2348", wallBot: "#3a2c58", wallLine: "#33295200",
-    floor: "#241d3d", floorLine: "#2d2549", rug: "#3b2d57", rug2: "#4a3768",
-    frame: "#55689c", frameDark: "#33406a",
-    skyBands: ["#22305e", "#2b3a6b", "#3a4479", "#4e4f88", "#655897", "#7c5f9e"],
-    moon: "#ffe9c7", star: "#e8e2ff", star2: "#8fd3ff",
-    city1: "#1c2447", city2: "#232d55", city3: "#2c3763",
-    winOn: "#ffd38a", winPink: "#f7a8c4", winBlue: "#8fd3ff",
-    desk: "#4b3557", deskTop: "#6b4a70", deskDark: "#35253f",
-    monFrame: "#251f38", screen: "#f0a3b8", screen2: "#e48aa5", code: "#8a4d76", code2: "#5a3a7a",
-    lamp: "#ff6f91", lampDark: "#c94a6c", light: "rgba(255,190,210,0.10)",
-    shelf: "#5a4170", shelfDark: "#3d2c50",
-    book: ["#ff6f91", "#5aa9e6", "#ffd38a", "#8fd3ff", "#b07ad8", "#f0a3b8"],
-    plant: "#4fae8b", plant2: "#2f7d6a", pot: "#c56b5b",
-    chair: "#1d1730", chair2: "#2a2142",
-    printer: "#8b8fb5", printerDark: "#545779", filament: "#ff6f91",
-    drone: "#9aa4c8", droneDark: "#5c6488", led: "#7dff9a", ledOff: "#2d6b3c",
-    robot: "#ffc46b", robotDark: "#b5803a",
-    poster: "#2f3f73", posterAccent: "#ff6f91",
-  };
-
-  // deterministic random so the scene is the same every load
-  let seed = 42;
+  let seed = 7;
   const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 
-  const r = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(x | 0, y | 0, w | 0, h | 0); };
+  // fixed random details
+  const splats = Array.from({ length: 40 }, () => ({
+    x: 16 + rnd() * 44, y: 20 + rnd() * 44,
+    c: ["#2f6fd6", "#ff4f8b", "#ffd23f", "#1b1b22", "#3ac0e6", "#ff8a3d"][(rnd() * 6) | 0],
+    w: 1 + ((rnd() * 2) | 0),
+  }));
+  const grain = Array.from({ length: 26 }, () => ({ x: 34 + rnd() * 280, y: 124 + rnd() * 24, w: 6 + rnd() * 26 }));
+  const blobs = [{ x: 87, y: 74, s: 3, p: 0 }, { x: 89, y: 64, s: 2, p: 2.1 }, { x: 86, y: 68, s: 2, p: 4.2 }];
 
-  // precompute stars and city
-  const stars = Array.from({ length: 26 }, () => ({ x: 24 + rnd() * 122, y: 21 + rnd() * 50, p: rnd() * 6, c: rnd() < 0.4 ? C.star2 : C.star }));
-  const buildings = [];
-  for (let x = 23; x < 147;) {
-    const w = 8 + ((rnd() * 12) | 0);
-    const h = 18 + ((rnd() * 30) | 0);
-    const layer = rnd() < 0.5 ? 1 : 2;
-    const wins = [];
-    for (let wy = 118 - h + 3; wy < 114; wy += 4) {
-      for (let wx = x + 2; wx < x + w - 2; wx += 3) {
-        if (rnd() < 0.32) wins.push({ x: wx, y: wy, c: rnd() < 0.7 ? C.winOn : (rnd() < 0.5 ? C.winPink : C.winBlue), t: rnd() < 0.15 });
+  function wall() {
+    r(0, 0, W, H, "#1d1730"); r(0, 156, W, 24, "#18132a"); // floor and shadow under the desk
+    // back wall, banded from dark corners to the lit middle
+    const bands = ["#2b2340", "#342a4c", "#3d3156", "#463860", "#4f3f68"];
+    for (let x = 0; x < W; x += 8) {
+      const d = Math.abs(x + 4 - 168) / 168; // distance from the lamp
+      const i = Math.max(0, Math.min(4, 4 - Math.floor(d * 5)));
+      r(x, 0, 8, 124, bands[i]);
+    }
+    // side wall on the left, a bit darker, with the corner line
+    r(0, 0, 70, 124, "rgba(20,14,34,0.35)");
+    r(70, 0, 2, 124, "#241d36");
+    // sloped ceiling
+    ctx.fillStyle = "#211a33";
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(150, 0); ctx.lineTo(72, 14); ctx.lineTo(0, 10); ctx.closePath(); ctx.fill();
+    r(0, 0, W, 2, "#1a1429");
+  }
+
+  function painting() {
+    r(12, 16, 52, 50, "#15111f");          // shadow
+    r(14, 14, 50, 50, "#efe9f2");          // canvas
+    r(14, 14, 50, 1, "#ffffff");
+    // orange sun shape
+    r(26, 34, 22, 16, "#ff8a3d"); r(29, 31, 16, 22, "#ff8a3d"); r(31, 36, 12, 10, "#ffb057");
+    // black scribbles and drips
+    const ink = "#1b1b22";
+    [[20, 22, 18], [24, 26, 22], [34, 30, 16], [22, 40, 26], [30, 46, 20], [40, 24, 3]].forEach(([x, y, w]) => r(x, y, w, 2, ink));
+    [[22, 20, 12], [36, 22, 16], [48, 28, 18], [28, 38, 14]].forEach(([x, y, h]) => r(x, y, 2, h, ink));
+    splats.forEach((s) => r(s.x, s.y, s.w, s.w, s.c));
+    for (let x = 18; x < 62; x += 4) r(x, 54 + ((x * 7) % 6), 1, 6 + ((x * 3) % 5), x % 8 ? "#2f6fd6" : "#ff4f8b");
+    r(52, 58, 8, 2, ink); r(54, 61, 6, 1, ink);  // signature
+  }
+
+  function shelf(f) {
+    const blk = "#14111c", blk2 = "#221d2e";
+    // frame posts and top board
+    r(42, 86, 4, 34, blk); r(108, 86, 4, 34, blk);
+    r(40, 84, 74, 4, blk2); r(40, 88, 74, 2, blk);
+    // wooden triangle stand with glass bulbs and a hanging plant
+    ctx.fillStyle = "#8a5a34";
+    ctx.beginPath(); ctx.moveTo(48, 84); ctx.lineTo(62, 66); ctx.lineTo(76, 84); ctx.lineTo(72, 84); ctx.lineTo(62, 71); ctx.lineTo(52, 84); ctx.closePath(); ctx.fill();
+    r(48, 82, 30, 2, "#a8723f");
+    [[52, 76], [62, 72], [70, 78]].forEach(([x, y]) => {
+      r(x - 3, y, 7, 6, "rgba(200,220,255,0.35)"); r(x - 2, y - 1, 5, 1, "rgba(220,235,255,0.5)");
+      r(x - 2, y + 4, 5, 2, "rgba(120,170,140,0.5)"); px(x - 2, y + 1, "#ffffff");
+    });
+    const leaf = ["#5fbf7a", "#3f8f5c", "#8b5fb0"];
+    [[62, 70, -10, -14], [60, 70, -14, -4], [64, 70, 12, -12], [66, 71, 16, -2], [58, 71, -18, 6], [66, 72, 20, 8], [62, 69, 2, -18]].forEach(([x, y, dx, dy], i) => {
+      const n = Math.max(Math.abs(dx), Math.abs(dy));
+      for (let k = 0; k <= n; k++) {
+        const sway = k > n / 2 ? Math.round(Math.sin(f * 0.25 + i) * 0.6) : 0;
+        px(x + Math.round((dx * k) / n) + sway, y + Math.round((dy * k) / n), leaf[i % 3]);
       }
-    }
-    buildings.push({ x, w, h, layer, wins });
-    x += w - ((rnd() * 3) | 0);
-  }
-  const books1 = Array.from({ length: 7 }, () => ({ w: 3 + ((rnd() * 2) | 0), h: 8 + ((rnd() * 5) | 0), c: C.book[(rnd() * C.book.length) | 0] }));
-  const books2 = Array.from({ length: 5 }, () => ({ w: 3 + ((rnd() * 2) | 0), h: 7 + ((rnd() * 5) | 0), c: C.book[(rnd() * C.book.length) | 0] }));
-  const codeLines = Array.from({ length: 7 }, () => ({ indent: ((rnd() * 3) | 0) * 3, w: 10 + ((rnd() * 26) | 0), c: rnd() < 0.3 ? C.code2 : C.code }));
-
-  function drawRoom(f) {
-    // wall with horizontal banding
-    for (let y = 0; y < 140; y += 10) {
-      const t = y / 140;
-      r(0, y, W, 10, t < 0.5 ? C.wallTop : C.wallBot);
-    }
-    r(0, 0, W, 4, "#1f1a36"); // ceiling edge
-    // floor
-    r(0, 140, W, 40, C.floor);
-    for (let y = 146; y < H; y += 8) r(0, y, W, 1, C.floorLine);
-    r(0, 139, W, 2, "#1a1530");
-    // rug
-    r(70, 158, 150, 14, C.rug); r(78, 155, 134, 3, C.rug); r(78, 172, 134, 3, C.rug);
-    for (let x = 84; x < 206; x += 10) r(x, 163, 6, 4, C.rug2);
-  }
-
-  function drawWindow(f) {
-    // sky
-    const bands = C.skyBands;
-    const bh = 97 / bands.length;
-    bands.forEach((c, i) => r(23, 21 + i * bh, 124, bh + 1, c));
-    // moon
-    r(122, 28, 8, 8, C.moon); r(121, 30, 10, 4, C.moon); r(124, 27, 4, 10, C.moon);
-    r(125, 30, 2, 2, "#f3d6b0");
-    // stars twinkle
-    stars.forEach((s) => {
-      const on = Math.sin(f * 0.6 + s.p * 3) > -0.3;
-      if (on) r(s.x, s.y, 1, 1, s.c);
-      if (on && s.p > 5.2) { r(s.x - 1, s.y, 3, 1, s.c); r(s.x, s.y - 1, 1, 3, s.c); }
     });
-    // city, back layer then front
-    [2, 1].forEach((layer) => {
-      buildings.filter((b) => b.layer === layer).forEach((b) => {
-        const off = layer === 2 ? -6 : 0;
-        r(b.x, 118 - b.h + off, b.w, b.h - off, layer === 2 ? C.city2 : C.city1);
-        b.wins.forEach((w) => {
-          const flick = w.t && Math.floor(f / 3 + w.x) % 4 === 0;
-          if (!flick) r(w.x, w.y + off, 1, 2, w.c);
-        });
-      });
+    // lava lamp: silver base, purple glass, moving blobs
+    r(82, 80, 14, 4, "#b8bccd"); r(83, 76, 12, 4, "#d6d9e6");
+    r(84, 58, 10, 18, "#b04fd6"); r(85, 56, 8, 2, "#c46be2"); r(86, 54, 6, 2, "#d6d9e6"); r(87, 52, 4, 2, "#b8bccd");
+    r(84, 58, 2, 18, "#c46be2");
+    blobs.forEach((b) => {
+      const y = 58 + ((Math.sin(f * 0.18 + b.p) + 1) / 2) * (16 - b.s);
+      r(b.x, y, b.s + 1, b.s, "#ff8a3d"); px(b.x, y, "#ffb057");
     });
-    // antenna on tallest building with blinking light
-    const tall = buildings.reduce((a, b) => (b.h > a.h ? b : a));
-    r(tall.x + (tall.w >> 1), 118 - tall.h - 8, 1, 8, C.city1);
-    if (f % 4 < 2) r(tall.x + (tall.w >> 1), 118 - tall.h - 9, 1, 1, "#ff6f91");
-    // frame
-    r(19, 17, 132, 4, C.frame); r(19, 118, 132, 4, C.frame);
-    r(19, 17, 4, 105, C.frame); r(147, 17, 4, 105, C.frame);
-    r(83, 21, 3, 97, C.frame); r(23, 66, 124, 3, C.frame);
-    r(19, 121, 132, 1, C.frameDark);
-    // sill
-    r(14, 122, 142, 4, "#6c7cab"); r(14, 126, 142, 2, C.frameDark);
-    // plant on sill
-    r(30, 112, 10, 10, C.pot); r(29, 111, 12, 2, "#d88070"); r(31, 120, 8, 2, "#9e5246");
-    r(34, 100, 2, 11, C.plant2);
-    r(28, 102, 6, 3, C.plant); r(36, 98, 6, 3, C.plant); r(30, 96, 5, 3, C.plant2); r(37, 105, 5, 3, C.plant);
-    // moonlight on the floor
-    ctx.fillStyle = "rgba(160,180,255,0.07)";
-    ctx.beginPath(); ctx.moveTo(23, 128); ctx.lineTo(147, 128); ctx.lineTo(190, 180); ctx.lineTo(40, 180); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "rgba(196,107,226,0.10)"; ctx.fillRect(74, 46, 30, 40);
+    // tiny camera
+    r(98, 78, 8, 6, "#2a2633"); r(100, 76, 3, 2, "#2a2633"); r(101, 80, 3, 3, "#5aa9e6"); px(104, 79, "#e8e2ff");
   }
 
-  function drawPoster() {
-    r(166, 24, 34, 44, "#1d1733");
-    r(168, 26, 30, 40, C.poster);
-    // pixel "</>" on the poster
-    const p = C.posterAccent;
-    r(173, 40, 2, 2, p); r(171, 42, 2, 2, p); r(173, 44, 2, 2, p);
-    r(181, 38, 2, 2, "#8fd3ff"); r(182, 41, 2, 2, "#8fd3ff"); r(183, 44, 2, 2, "#8fd3ff"); r(184, 47, 2, 2, "#8fd3ff");
-    r(191, 40, 2, 2, p); r(193, 42, 2, 2, p); r(191, 44, 2, 2, p);
-    r(171, 56, 24, 2, "#ffd38a"); r(171, 60, 16, 2, "#b3a8d6");
-  }
-
-  function drawShelves(f) {
-    // top shelf
-    r(240, 40, 70, 4, C.shelf); r(240, 44, 70, 2, C.shelfDark);
-    r(244, 46, 2, 5, C.shelfDark); r(304, 46, 2, 5, C.shelfDark);
-    // 3D printer on top shelf
-    r(246, 18, 26, 22, C.printerDark); r(248, 20, 22, 18, "#2a2540");
-    r(246, 18, 26, 2, C.printer); r(246, 18, 2, 22, C.printer); r(270, 18, 2, 22, C.printer);
-    r(249, 35, 20, 2, C.printer); // bed
-    const headX = 250 + Math.abs(((f * 2) % 32) - 16);
-    r(headX, 24, 4, 3, "#ffd38a"); r(headX + 1, 27, 2, 2, C.filament);
-    r(255, 31, 8, 4, C.filament); r(256, 29, 6, 2, C.filament); // printed part
-    r(274, 22, 6, 6, C.filament); r(275, 23, 4, 4, "#c94a6c"); // spool
-    // books top shelf
-    let bx = 284;
-    books1.slice(0, 5).forEach((b) => { r(bx, 40 - b.h, b.w, b.h, b.c); bx += b.w + 1; });
-
-    // lower shelf
-    r(240, 76, 70, 4, C.shelf); r(240, 80, 70, 2, C.shelfDark);
-    r(244, 82, 2, 5, C.shelfDark); r(304, 82, 2, 5, C.shelfDark);
-    bx = 244;
-    books2.forEach((b) => { r(bx, 76 - b.h, b.w, b.h, b.c); bx += b.w + 1; });
-    // tiny robot (blinking eyes)
-    const rx = 276;
-    r(rx, 66, 14, 10, C.robot); r(rx, 74, 14, 2, C.robotDark);
-    r(rx + 3, 58, 4, 6, "#7d7fa6"); r(rx + 8, 58, 4, 6, "#7d7fa6");
-    r(rx + 6, 63, 2, 3, "#7d7fa6");
-    const blink = f % 12 === 0;
-    r(rx + 4, 60, 2, blink ? 1 : 2, "#1a1530"); r(rx + 9, 60, 2, blink ? 1 : 2, "#1a1530");
-    r(rx - 1, 72, 2, 4, "#3a3550"); r(rx + 13, 72, 2, 4, "#3a3550");
-  }
-
-  function drawDesk(f) {
-    // lamp light cone
-    ctx.fillStyle = C.light;
-    ctx.beginPath(); ctx.moveTo(176, 86); ctx.lineTo(160, 120); ctx.lineTo(206, 120); ctx.closePath(); ctx.fill();
-    // desk
-    r(160, 118, 150, 5, C.deskTop); r(160, 123, 150, 3, C.desk);
-    r(164, 126, 6, 30, C.deskDark); r(300, 126, 6, 30, C.deskDark);
-    r(250, 126, 50, 22, C.desk); r(252, 128, 46, 8, C.deskDark); r(252, 138, 46, 8, C.deskDark);
-    r(272, 131, 6, 2, C.deskTop); r(272, 141, 6, 2, C.deskTop);
-    // lamp
-    r(170, 114, 12, 4, C.lampDark); r(175, 92, 2, 22, "#7d7fa6");
-    r(171, 84, 12, 6, C.lamp); r(173, 82, 8, 2, C.lamp); r(172, 90, 10, 1, "#ffd1dc");
+  function desk(f) {
+    // desk top seen from above, black wood with grain
+    r(30, 120, 290, 30, "#1c1825");
+    grain.forEach((g) => r(g.x, g.y, g.w, 1, "#262033"));
+    r(30, 120, 290, 1, "#2e2840");
+    r(30, 150, 290, 4, "#100d17"); r(34, 154, 6, 26, "#100d17"); r(306, 154, 6, 26, "#100d17");
+    // lower shelf glow from the led strip under the top shelf
+    ctx.fillStyle = "rgba(255,226,170,0.20)"; ctx.fillRect(46, 90, 62, 30);
+    r(46, 90, 62, 1, "#ffe2aa");
+    // things under the shelf
+    // city skyline figurine
+    r(48, 116, 16, 3, "#9ea3b8");
+    [[49, 108, 2], [52, 104, 2], [55, 110, 3], [59, 106, 2], [62, 111, 2]].forEach(([x, y, w]) => r(x, y, w, 116 - y, "#c9cde0"));
+    px(52, 103, "#c9cde0");
+    // cactus in white pot
+    r(66, 110, 12, 10, "#f2f0f5"); r(65, 109, 14, 2, "#ffffff");
+    r(68, 98, 8, 11, "#7fae6a"); r(69, 96, 6, 2, "#7fae6a"); r(70, 95, 4, 1, "#9fce86");
+    for (let y = 97; y < 108; y += 2) { px(68, y, "#e9f2d8"); px(75, y + 1, "#e9f2d8"); px(71, y, "#5d8a4c"); }
+    // three little figurines
+    [[82, "#ffb03a", "#f2d27a"], [86, "#ff5a4a", "#2a2633"], [90, "#e8483a", "#f6d0a0"]].forEach(([x, body, head]) => {
+      r(x, 112, 3, 8, body); r(x, 108, 3, 4, head); px(x + 1, 107, head);
+    });
+    // mac mini
+    r(94, 114, 14, 6, "#c9ccd8"); r(94, 114, 14, 1, "#e6e8f0"); r(95, 118, 2, 1, "#7d8096");
+    // light bar above the monitor and its warm light
+    const glow = ctx.createRadialGradient(166, 62, 4, 166, 100, 120);
+    glow.addColorStop(0, "rgba(255,226,180,0.28)"); glow.addColorStop(1, "rgba(255,226,180,0)");
+    ctx.fillStyle = glow; ctx.fillRect(40, 40, 260, 120);
+    r(118, 56, 96, 3, "#121019"); r(120, 59, 92, 1, "#fff1d6");
+    r(160, 52, 2, 4, "#121019"); r(160, 50, 52, 2, "#121019"); r(210, 50, 2, 70, "#121019"); // arm and clamp
+    r(208, 118, 6, 3, "#121019");
     // monitor
-    r(194, 78, 56, 36, C.monFrame);
-    r(197, 81, 50, 29, C.screen);
-    for (let y = 82; y < 110; y += 2) r(197, y, 50, 1, C.screen2); // scanlines
-    codeLines.forEach((l, i) => r(200 + l.indent, 84 + i * 3.6, l.w, 2, l.c));
-    if (f % 4 < 2) r(200, 84 + 7 * 3.6, 4, 2, "#5a2c4f"); // blinking cursor
-    r(219, 114, 6, 4, "#3a3550"); r(212, 117, 20, 2, "#3a3550");
-    // mug with steam
-    r(253, 111, 7, 7, "#8fd3ff"); r(260, 113, 2, 3, "#8fd3ff"); r(254, 112, 5, 1, "#5a3a2a");
-    if (f % 6 < 3) { r(255, 106, 1, 2, "#c9c3e6"); r(257, 103, 1, 2, "#c9c3e6"); }
-    else { r(256, 105, 1, 2, "#c9c3e6"); r(255, 102, 1, 2, "#c9c3e6"); }
-    // drone on the desk with spinning props
-    const dx = 272, dy = 108;
-    r(dx + 6, dy + 3, 12, 5, C.drone); r(dx + 7, dy + 8, 10, 2, C.droneDark);
-    r(dx, dy + 2, 24, 2, C.droneDark);
-    const spin = f % 2 === 0;
-    r(dx - 2, dy, spin ? 7 : 3, 1, "#c9c3e6"); r(dx + (spin ? 19 : 21), dy, spin ? 7 : 3, 1, "#c9c3e6");
-    r(dx + 1, dy + 1, 1, 1, C.droneDark); r(dx + 22, dy + 1, 1, 1, C.droneDark);
-    r(dx + 11, dy + 5, 2, 1, f % 3 === 0 ? C.ledOff : C.led);
-    r(dx + 8, dy + 10, 1, 4, C.droneDark); r(dx + 15, dy + 10, 1, 4, C.droneDark);
-    // chair (in front of desk)
-    r(208, 121, 30, 21, C.chair); r(210, 123, 26, 17, C.chair2);
-    r(204, 140, 38, 6, C.chair); r(221, 146, 4, 14, "#141026");
-    r(208, 160, 30, 2, "#141026"); r(207, 162, 3, 2, "#141026"); r(236, 162, 3, 2, "#141026");
+    r(122, 64, 86, 50, "#0f0d15");
+    screen(f);
+    // white stand
+    r(161, 114, 8, 8, "#e8e8ef"); r(150, 121, 30, 4, "#f2f2f7"); r(150, 124, 30, 1, "#b9b9c6");
+    // keyboard
+    r(128, 131, 72, 10, "#141119"); r(129, 132, 70, 8, "#1c1824");
+    for (let y = 133; y < 140; y += 2) for (let x = 131; x < 197; x += 3) px(x, y, "#3a3448");
+    r(150, 139, 24, 1, "#3a3448");
+    // mouse pad and mouse
+    r(214, 132, 34, 16, "#25212f"); r(228, 135, 9, 12, "#3a3546"); r(229, 136, 7, 4, "#4a4458"); px(232, 137, "#5aa9e6");
+    // glass mug with tea and steam
+    r(232, 112, 12, 11, "rgba(220,230,255,0.25)"); r(233, 116, 10, 7, "#c98d3a"); r(244, 114, 2, 6, "rgba(220,230,255,0.35)");
+    r(232, 112, 12, 1, "rgba(255,255,255,0.5)");
+    const st = f % 6 < 3 ? 0 : 1;
+    px(236 + st, 108, "#cfc8e6"); px(237 - st, 105, "#cfc8e6"); px(239 + st, 106, "#cfc8e6");
+    // pen holder with highlighters
+    r(280, 108, 22, 14, "#eeeef4"); r(280, 108, 22, 1, "#ffffff");
+    [["#ff4f8b", 282, 96], ["#ffd23f", 285, 98], ["#ff8a3d", 288, 94], ["#3ac0e6", 291, 99], ["#7dff9a", 294, 97], ["#f2f2f7", 297, 92]].forEach(([c, x, y]) => {
+      r(x, y, 2, 108 - y, c); px(x, y - 1, "#1b1b22");
+    });
+    // postcard with the Cuban flag
+    r(220, 62, 26, 20, "#f4d35e"); r(221, 63, 24, 18, "#fbe38a");
+    for (let i = 0; i < 5; i++) r(223, 65 + i * 2, 20, 2, i % 2 ? "#f2f2f7" : "#2449a8");
+    ctx.fillStyle = "#d92c3a";
+    ctx.beginPath(); ctx.moveTo(223, 65); ctx.lineTo(231, 70); ctx.lineTo(223, 75); ctx.closePath(); ctx.fill();
+    px(225, 70, "#ffffff");
+    r(223, 77, 12, 2, "#d92c3a"); r(236, 77, 7, 2, "#2449a8");
+  }
+
+  function screen(f) {
+    const x0 = 124, y0 = 66, w = 82, h = 46;
+    // wallpaper: sunset sky, bridge and sea
+    const sky = ["#2f3c7a", "#5a4a92", "#9a5aa0", "#e07a8c", "#f6b07a"];
+    sky.forEach((c, i) => r(x0, y0 + i * 6, w, 6, c));
+    r(x0, y0 + 30, w, 16, "#2b4f86");
+    for (let i = 0; i < 6; i++) r(x0 + ((i * 17 + f * 2) % w), y0 + 33 + i * 2, 6, 1, "#6f9bd1");
+    // bridge
+    const red = "#d0493a";
+    r(x0 + 18, y0 + 8, 3, 26, red); r(x0 + 58, y0 + 8, 3, 26, red);
+    r(x0 + 4, y0 + 26, 76, 2, red);
+    // main cable between the towers and side cables to the shore
+    for (let x = 0; x <= 40; x++) {
+      const t = (x - 20) / 20;
+      px(x0 + 19 + x, y0 + 9 + Math.round(15 * (1 - t * t) * 0 + 15 * (1 - Math.abs(t)) * 0 + 15 - 15 * t * t), red);
+    }
+    for (let x = 0; x <= 15; x++) { px(x0 + 4 + x, y0 + 24 - x, red); px(x0 + 76 - x, y0 + 24 - x, red); }
+    // a small browser window showing this portfolio
+    r(x0 + 30, y0 + 4, 32, 22, "#1b1530"); r(x0 + 30, y0 + 4, 32, 2, "#3a3156");
+    px(x0 + 31, y0 + 4, "#ff6f91"); px(x0 + 33, y0 + 4, "#ffd38a");
+    r(x0 + 41, y0 + 9, 10, 13, "#2e2745"); r(x0 + 44, y0 + 10, 4, 4, "#f0bc98"); r(x0 + 44, y0 + 10, 4, 1, "#281e30");
+    r(x0 + 43, y0 + 16, 6, 1, "#ece6ff"); r(x0 + 43, y0 + 19, 6, 2, "#ff6f91");
+    if (f % 4 < 2) r(x0 + 52, y0 + 16, 1, 3, "#ece6ff");
+    // dock
+    r(x0 + 22, y0 + 42, 38, 3, "rgba(30,26,40,0.7)");
+    for (let i = 0; i < 9; i++) px(x0 + 24 + i * 4, y0 + 43, ["#ff6f91", "#5aa9e6", "#ffd38a", "#7dff9a"][i % 4]);
   }
 
   function draw(f) {
-    drawRoom(f);
-    drawWindow(f);
-    drawPoster();
-    drawShelves(f);
-    drawDesk(f);
+    wall();
+    painting();
+    shelf(f);
+    desk(f);
     // soft vignette
-    const g = ctx.createRadialGradient(W / 2, H / 2, 60, W / 2, H / 2, 200);
+    const g = ctx.createRadialGradient(W / 2, H / 2, 70, W / 2, H / 2, 210);
     g.addColorStop(0, "rgba(0,0,0,0)");
-    g.addColorStop(1, "rgba(10,6,24,0.45)");
+    g.addColorStop(1, "rgba(10,6,24,0.5)");
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   }
 
