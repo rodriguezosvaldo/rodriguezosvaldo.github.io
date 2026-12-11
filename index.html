@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Osvaldo Rodriguez Garcia · Portfolio</title>
+  <meta name="description" content="Osvaldo Rodriguez Garcia: Computer Science student at the University of Louisville building AI and automation tools." />
+  <link rel="icon" type="image/png" href="assets/avatar.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ===== Top bar ===== -->
+  <header class="topbar">
+    <a class="brand" href="#home"><img src="assets/avatar.png" alt="" class="brand-avatar" /> O.RODRIGUEZ</a>
+    <nav class="nav">
+      <a href="#about" data-i18n="nav.about">About</a>
+      <a href="#experience" data-i18n="nav.experience">Experience</a>
+      <a href="#projects" data-i18n="nav.projects">Projects</a>
+      <a href="#skills" data-i18n="nav.skills">Skills</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <button class="lang-toggle" id="langToggle" type="button" aria-label="Change language / Cambiar idioma">
+      <span data-lang="en">EN</span><span class="sep">|</span><span data-lang="es">ES</span>
+    </button>
+  </header>
+
+  <!-- ===== Hero: pixel scene + centered card ===== -->
+  <section class="hero" id="home">
+    <canvas id="scene" width="320" height="180" aria-hidden="true"></canvas>
+    <div class="hero-card pixel-box">
+      <div class="avatar-frame">
+        <img src="assets/avatar.png" alt="Pixel art portrait of Osvaldo" class="avatar" />
+      </div>
+      <h1 class="hero-name">OSVALDO<br />RODRIGUEZ GARCIA</h1>
+      <p class="hero-role" data-i18n="hero.role">Computer Science Student · AI &amp; Automation Developer</p>
+      <p class="hero-loc">Louisville, KY</p>
+      <p class="hero-tag"><span data-i18n="hero.tag">From building hotels to building software.</span><span class="cursor">_</span></p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projects" data-i18n="hero.cta1">View projects</a>
+        <a class="btn" href="#contact" data-i18n="hero.cta2">Contact me</a>
+      </div>
+    </div>
+    <a class="scroll-hint" href="#about" aria-label="Scroll down">▼</a>
+  </section>
+
+  <main>
+    <!-- ===== About ===== -->
+    <section class="section" id="about">
+      <h2 class="section-title"><span class="title-icon">☺</span> <span data-i18n="about.title">About me</span></h2>
+      <div class="pixel-box about-box">
+        <p data-i18n="about.p1">I'm a mechanical engineer turned software developer. I spent about five years working as a construction site manager and HVAC specialist in Cuba, leading projects such as the Iberostar Coral Esmeralda hotel.</p>
+        <p data-i18n="about.p2">Today I'm pursuing a Bachelor of Arts in Computer Science at the University of Louisville. I build automation tools and AI models for industrial 3D printers, and I do research on drone deployment for emergency response.</p>
+        <p data-i18n="about.p3">I'm most interested in computer science and artificial intelligence, and I bring the planning and leadership habits I learned on construction sites to every project.</p>
+      </div>
+    </section>
+
+    <!-- ===== Experience ===== -->
+    <section class="section" id="experience">
+      <h2 class="section-title"><span class="title-icon">⚑</span> <span data-i18n="exp.title">Experience</span></h2>
+      <div class="timeline">
+        <article class="pixel-box quest">
+          <div class="quest-head">
+            <h3 data-i18n="exp.ge.role">Digital Technology Intern</h3>
+            <span class="badge badge-new" data-i18n="exp.ge.when">Starting Jan 2027</span>
+          </div>
+          <p class="quest-org">GE Appliances</p>
+          <p data-i18n="exp.ge.desc">Accepted into the Digital Technology internship program.</p>
+        </article>
+
+        <article class="pixel-box quest">
+          <div class="quest-head">
+            <h3 data-i18n="exp.larri.role">Student Assistant</h3>
+            <span class="badge" data-i18n="exp.now">Current</span>
+          </div>
+          <p class="quest-org" data-i18n="exp.larri.org">LARRI · University of Louisville</p>
+          <ul>
+            <li data-i18n="exp.larri.b1">Build automation tools for industrial 3D printers that print parts for rapidly assembled shelters.</li>
+            <li data-i18n="exp.larri.b2">Develop an AI model that detects print failures automatically.</li>
+          </ul>
+        </article>
+
+        <article class="pixel-box quest">
+          <div class="quest-head">
+            <h3 data-i18n="exp.daso.role">Undergraduate Researcher</h3>
+            <span class="badge" data-i18n="exp.now">Current</span>
+          </div>
+          <p class="quest-org" data-i18n="exp.daso.org">DASO Lab &amp; MetroSafe · University of Louisville</p>
+          <ul>
+            <li data-i18n="exp.daso.b1">Drone deployment optimization for emergency response in Louisville.</li>
+            <li data-i18n="exp.daso.b2">Processed and cleaned real EMS data for an out-of-hospital cardiac arrest (OHCA) study.</li>
+          </ul>
+        </article>
+
+        <article class="pixel-box quest">
+          <div class="quest-head">
+            <h3 data-i18n="exp.speech.role">Research Assistant</h3>
+            <span class="badge" data-i18n="exp.speech.when">Spring 2026</span>
+          </div>
+          <p class="quest-org" data-i18n="exp.speech.org">Child-directed speech study</p>
+          <p data-i18n="exp.speech.desc">Analyzed LENA transcription files and adapted a MATLAB extraction script for a study of caregivers' speech to children with and without hearing loss.</p>
+        </article>
+
+        <article class="pixel-box quest">
+          <div class="quest-head">
+            <h3 data-i18n="exp.cuba.role">Construction Site Manager &amp; HVAC Specialist</h3>
+            <span class="badge" data-i18n="exp.cuba.when">~5 years</span>
+          </div>
+          <p class="quest-org" data-i18n="exp.cuba.org">Cuba</p>
+          <p data-i18n="exp.cuba.desc">Managed construction sites and HVAC installations, including the Iberostar Coral Esmeralda hotel project.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Education & awards ===== -->
+    <section class="section" id="education">
+      <h2 class="section-title"><span class="title-icon">✎</span> <span data-i18n="edu.title">Education &amp; Awards</span></h2>
+      <div class="grid-2">
+        <div class="pixel-box card">
+          <h3 data-i18n="edu.uofl.deg">B.A. in Computer Science</h3>
+          <p class="quest-org">University of Louisville</p>
+          <p data-i18n="edu.inprogress">In progress</p>
+        </div>
+        <div class="pixel-box card">
+          <h3 data-i18n="edu.mech.deg">Mechanical Engineering</h3>
+          <p class="quest-org" data-i18n="edu.mech.org">University degree · Cuba</p>
+        </div>
+        <div class="pixel-box card">
+          <h3 data-i18n="edu.codeyou.deg">Web Development</h3>
+          <p class="quest-org">Code:You</p>
+          <p data-i18n="edu.codeyou.desc">Team project: LouCares, a web app that connects people experiencing homelessness with shelters and resources through NGO partners.</p>
+        </div>
+        <div class="pixel-box card card-award">
+          <h3 data-i18n="edu.ford.deg">Ford Philanthropy Scholarship</h3>
+          <p class="quest-org">Ford Philanthropy · LNESC</p>
+          <p data-i18n="edu.ford.desc">STEM scholarship, 2026.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Projects (ready to fill) ===== -->
+    <section class="section" id="projects">
+      <h2 class="section-title"><span class="title-icon">▣</span> <span data-i18n="proj.title">Projects</span></h2>
+      <p class="section-sub" data-i18n="proj.sub">My main projects will appear here soon.</p>
+      <!-- Projects are rendered from the PROJECTS list in script.js -->
+      <div class="projects-grid" id="projectsGrid"></div>
+    </section>
+
+    <!-- ===== Skills ===== -->
+    <section class="section" id="skills">
+      <h2 class="section-title"><span class="title-icon">✦</span> <span data-i18n="skills.title">Skills</span></h2>
+      <div class="inventory" id="skillsGrid"></div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section class="section" id="contact">
+      <h2 class="section-title"><span class="title-icon">✉</span> <span data-i18n="contact.title">Contact</span></h2>
+      <div class="pixel-box contact-box">
+        <p data-i18n="contact.p">Want to work together or talk about a project? Find me here:</p>
+        <div class="hero-actions" id="contactLinks"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Osvaldo Rodriguez Garcia · <span data-i18n="footer.made">Made with pixels in Louisville, KY</span></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
