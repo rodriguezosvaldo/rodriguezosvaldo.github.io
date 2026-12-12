@@ -18,8 +18,8 @@ const CONTACT = {
 // ---------- 2. Projects ----------
 // Add one object per project. Example:
 // {
-//   title: { en: "Solvio", es: "Solvio" },
-//   description: { en: "Personal finance app...", es: "App de finanzas personales..." },
+//   title: "Solvio",
+//   description: "Personal finance app...",
 //   tags: ["React", "Supabase"],
 //   image: "assets/projects/solvio.png",            // optional
 //   repo: "https://github.com/rodriguezosvaldo/...", // optional
@@ -42,118 +42,28 @@ const SKILLS = [
   { name: "GitHub", icon: "★", group: "tools" },
 ];
 const SOFT = [
-  { en: "Problem Solving", es: "Resolución de problemas" },
-  { en: "Team Collaboration", es: "Trabajo en equipo" },
-  { en: "Leadership", es: "Liderazgo" },
-  { en: "Initiative", es: "Iniciativa" },
-  { en: "Time Management", es: "Gestión del tiempo" },
-  { en: "Spanish (native)", es: "Español (nativo)" },
-  { en: "English", es: "Inglés" },
+  "Problem Solving",
+  "Team Collaboration",
+  "Leadership",
+  "Initiative",
+  "Time Management",
+  "Spanish (native)",
+  "English",
 ];
 
-// ---------- Translations ----------
-const I18N = {
-  en: {
-    "nav.about": "About", "nav.experience": "Experience", "nav.projects": "Projects",
-    "nav.skills": "Skills", "nav.contact": "Contact",
-    "hero.role": "Computer Science Student",
-    "hero.tag": "From building hotels to building software.",
-    "hero.cta1": "View projects", "hero.cta2": "Contact me",
-    "about.title": "About me",
-    "about.p1": "I'm a detail-oriented professional with a background in mechanical engineering, construction management and HVAC, now moving into software development.",
-    "about.p2": "In Cuba I spent about five years managing construction sites and HVAC work, including the Iberostar Coral Esmeralda hotel and the Havana Cruise Terminal. Today I study Computer Science at the University of Louisville, build automation systems for industrial 3D printers at LARRI, and research drone deployment for emergency response.",
-    "about.p3": "I have experience in web development, data analytics and research, and I bring the planning and leadership I learned on construction sites to every project.",
-    "exp.title": "Experience", "exp.inprogress": "In progress",
-    "exp.ge.role": "Digital Technology Intern", "exp.ge.when": "Starting Jan 2027",
-    "exp.ge.desc": "Accepted into the Digital Technology internship program.",
-    "exp.larri.role": "Student Assistant", "exp.larri.when": "May 2026 – Present",
-    "exp.larri.b1": "Developing algorithms and automation systems to optimize the performance and reliability of industrial 3D printing processes.",
-    "exp.larri.b2": "Building an AI model that detects print failures automatically.",
-    "exp.daso.role": "Undergraduate Researcher", "exp.daso.org": "DASO Lab & MetroSafe · University of Louisville",
-    "exp.daso.b1": "Drones as first responders for EMS.",
-    "exp.daso.b2": "Optimization of drone deployment for emergency response.",
-    "exp.geop.role": "Manufacturing Operator", "exp.geop.when": "Nov 2023 – Jul 2025",
-    "exp.hvac.role": "HVAC Specialist", "exp.hvac.when": "Sep 2020 – Jul 2022",
-    "exp.hvac.b1": "Repaired the main A/C system at Camagüey's principal hospital, restoring capacity from 70% to 95% after a 3-month outage.",
-    "exp.hvac.b2": "Built an Excel-based system for accountability, client tracking and resource allocation, improving efficiency by 20%.",
-    "exp.site.role": "Construction Site Manager", "exp.site.when": "May 2017 – Sep 2020",
-    "exp.site.b1": "Led on-site updates to HVAC design drawings during construction of the Iberostar Coral Esmeralda hotel in Cayo Cruz, cutting execution time by two months and saving an estimated $200,000.",
-    "exp.site.b2": "Led the execution of Terminal 2 at the Havana Cruise Terminal, delivering the foundation phase four months ahead of schedule.",
-    "exp.site.b3": "Worked with French company Bouygues Construction on a study of the terminal's foundation piles, helping finish the structural assessment in record time.",
-    "edu.title": "Education",
-    "edu.uofl.deg": "Bachelor of Arts in Computer Science", "edu.uofl.when": "Jan 2025 – Present",
-    "edu.jctc.deg": "Associate of Science, Computer and Information Technology", "edu.jctc.when": "Jun 2023 – Dec 2025",
-    "edu.mech.deg": "Bachelor of Applied Science, Mechanical Engineering", "edu.mech.when": "Sep 2010 – May 2016",
-    "edu.ford.deg": "Ford Philanthropy Scholarship", "edu.ford.desc": "STEM scholarship, 2026.",
-    "cert.title": "Certifications", "cert.web": "Web Development",
-    "cert.web.desc": "Team project LouCares: a website that helps people in need find shelters, food banks and other essential resources.",
-    "proj.title": "Projects", "proj.sub": "My main projects will appear here soon.",
-    "proj.empty.title": "Empty slot", "proj.empty.desc": "A new project is loading...",
-    "proj.code": "Code", "proj.demo": "Demo",
-    "skills.title": "Skills", "skills.soft": "Soft skills & languages",
-    "skills.group.lang": "language", "skills.group.fw": "framework", "skills.group.data": "data",
-    "skills.group.tools": "tools",
-    "contact.title": "Contact",
-    "contact.p": "Want to work together or talk about a project? Find me here:",
-    "contact.resume": "Resume",
-    "footer.made": "Made with pixels in Louisville, KY",
-  },
-  es: {
-    "nav.about": "Sobre mí", "nav.experience": "Experiencia", "nav.projects": "Proyectos",
-    "nav.skills": "Habilidades", "nav.contact": "Contacto",
-    "hero.role": "Estudiante de Ciencias de la Computación",
-    "hero.tag": "De construir hoteles a construir software.",
-    "hero.cta1": "Ver proyectos", "hero.cta2": "Contáctame",
-    "about.title": "Sobre mí",
-    "about.p1": "Soy un profesional detallista con formación en ingeniería mecánica, dirección de obras y climatización (HVAC), y ahora me dedico al desarrollo de software.",
-    "about.p2": "En Cuba trabajé cerca de cinco años dirigiendo obras y proyectos de climatización, entre ellos el hotel Iberostar Coral Esmeralda y la Terminal de Cruceros de La Habana. Hoy estudio Ciencias de la Computación en la Universidad de Louisville, desarrollo sistemas de automatización para impresoras 3D industriales en LARRI e investigo el despliegue de drones para emergencias.",
-    "about.p3": "Tengo experiencia en desarrollo web, análisis de datos e investigación, y aplico en cada proyecto la planificación y el liderazgo que aprendí en las obras.",
-    "exp.title": "Experiencia", "exp.inprogress": "En curso",
-    "exp.ge.role": "Pasante de Tecnología Digital", "exp.ge.when": "Desde ene 2027",
-    "exp.ge.desc": "Aceptado en el programa de pasantías de Tecnología Digital.",
-    "exp.larri.role": "Asistente estudiantil", "exp.larri.when": "May 2026 – Actual",
-    "exp.larri.b1": "Desarrollo algoritmos y sistemas de automatización para mejorar el rendimiento y la fiabilidad de procesos de impresión 3D industrial.",
-    "exp.larri.b2": "Desarrollo un modelo de IA que detecta fallos de impresión automáticamente.",
-    "exp.daso.role": "Investigador de pregrado", "exp.daso.org": "DASO Lab y MetroSafe · Universidad de Louisville",
-    "exp.daso.b1": "Drones como primera respuesta para emergencias médicas (EMS).",
-    "exp.daso.b2": "Optimización del despliegue de drones para respuesta a emergencias.",
-    "exp.geop.role": "Operador de manufactura", "exp.geop.when": "Nov 2023 – Jul 2025",
-    "exp.hvac.role": "Especialista en HVAC", "exp.hvac.when": "Sep 2020 – Jul 2022",
-    "exp.hvac.b1": "Reparé el sistema principal de aire acondicionado del hospital provincial de Camagüey y llevé su capacidad del 70% al 95% tras 3 meses fuera de servicio.",
-    "exp.hvac.b2": "Creé un sistema en Excel para control, seguimiento de clientes y asignación de recursos, que mejoró la eficiencia un 20%.",
-    "exp.site.role": "Jefe de obra", "exp.site.when": "May 2017 – Sep 2020",
-    "exp.site.b1": "Dirigí en obra los cambios a los planos de climatización durante la construcción del hotel Iberostar Coral Esmeralda en Cayo Cruz, reduciendo la ejecución en dos meses y ahorrando unos $200,000.",
-    "exp.site.b2": "Dirigí la ejecución de la Terminal 2 de la Terminal de Cruceros de La Habana y entregué la fase de cimentación cuatro meses antes de lo previsto.",
-    "exp.site.b3": "Colaboré con la empresa francesa Bouygues Construction en un estudio de los pilotes de cimentación de la terminal, y terminamos la evaluación estructural en tiempo récord.",
-    "edu.title": "Educación",
-    "edu.uofl.deg": "Licenciatura en Ciencias de la Computación (B.A.)", "edu.uofl.when": "Ene 2025 – Actual",
-    "edu.jctc.deg": "Asociado en Ciencias, Tecnología Informática", "edu.jctc.when": "Jun 2023 – Dic 2025",
-    "edu.mech.deg": "Ingeniería Mecánica", "edu.mech.when": "Sep 2010 – May 2016",
-    "edu.ford.deg": "Beca Ford Philanthropy", "edu.ford.desc": "Beca STEM, 2026.",
-    "cert.title": "Certificaciones", "cert.web": "Desarrollo web",
-    "cert.web.desc": "Proyecto en equipo LouCares: un sitio que ayuda a personas necesitadas a encontrar albergues, bancos de alimentos y otros recursos esenciales.",
-    "proj.title": "Proyectos", "proj.sub": "Muy pronto aquí estarán mis proyectos principales.",
-    "proj.empty.title": "Espacio libre", "proj.empty.desc": "Cargando un nuevo proyecto...",
-    "proj.code": "Código", "proj.demo": "Demo",
-    "skills.title": "Habilidades", "skills.soft": "Habilidades blandas e idiomas",
-    "skills.group.lang": "lenguaje", "skills.group.fw": "framework", "skills.group.data": "datos",
-    "skills.group.tools": "herramientas",
-    "contact.title": "Contacto",
-    "contact.p": "¿Quieres trabajar conmigo o hablar de un proyecto? Encuéntrame aquí:",
-    "contact.resume": "Currículum",
-    "footer.made": "Hecho con píxeles en Louisville, KY",
-  },
+// ---------- Labels used by the lists above ----------
+const TEXT = {
+  "proj.empty.title": "Empty slot",
+  "proj.empty.desc": "A new project is loading...",
+  "proj.code": "Code",
+  "proj.demo": "Demo",
+  "skills.group.lang": "language",
+  "skills.group.fw": "framework",
+  "skills.group.data": "data",
+  "skills.group.tools": "tools",
+  "contact.resume": "Resume",
 };
-
-const store = {
-  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
-  set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } },
-};
-let lang = store.get("lang") ||
-  ((navigator.language || "en").toLowerCase().startsWith("es") ? "es" : "en");
-
-const t = (key) => (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
-const pick = (v) => (v && typeof v === "object" ? v[lang] || v.en : v || "");
+const t = (key) => TEXT[key] || key;
 
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -178,8 +88,8 @@ function renderProjects() {
     <article class="pixel-box project">
       <div class="project-cover">${p.image ? `<img src="${escapeHtml(p.image)}" alt="" />` : `<span class="empty-icon">▣</span>`}</div>
       <div class="project-body">
-        <h3>${escapeHtml(pick(p.title))}</h3>
-        <p>${escapeHtml(pick(p.description))}</p>
+        <h3>${escapeHtml(p.title)}</h3>
+        <p>${escapeHtml(p.description)}</p>
         <div class="tags">${(p.tags || []).map((tg) => `<span class="tag">${escapeHtml(tg)}</span>`).join("")}</div>
       </div>
       <div class="project-links">
@@ -203,7 +113,7 @@ function renderSkills() {
 function renderSoft() {
   const box = document.getElementById("softGrid");
   if (!box) return;
-  box.innerHTML = SOFT.map((x) => `<span class="pixel-box chip">${escapeHtml(pick(x))}</span>`).join("");
+  box.innerHTML = SOFT.map((x) => `<span class="pixel-box chip">${escapeHtml(x)}</span>`).join("");
 }
 
 function renderContact() {
@@ -218,25 +128,11 @@ function renderContact() {
   box.innerHTML = links.join("");
 }
 
-function applyLang() {
-  document.documentElement.lang = lang;
-  document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
-  document.querySelectorAll(".lang-toggle [data-lang]").forEach((el) => {
-    el.classList.toggle("active", el.dataset.lang === lang);
-  });
-  renderProjects();
-  renderSkills();
-  renderSoft();
-  renderContact();
-}
-
-document.getElementById("langToggle").addEventListener("click", () => {
-  lang = lang === "en" ? "es" : "en";
-  store.set("lang", lang);
-  applyLang();
-});
 document.getElementById("year").textContent = new Date().getFullYear();
-applyLang();
+renderProjects();
+renderSkills();
+renderSoft();
+renderContact();
 
 /* ============================================================
    Pixel scene: Osvaldo's desk at night, drawn at 320x180

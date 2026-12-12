@@ -90,17 +90,6 @@ a { color: var(--blue-2); }
   text-decoration: none;
 }
 .nav a:hover { color: var(--pink); }
-.lang-toggle {
-  font-family: var(--font-title);
-  font-size: 13px;
-  background: var(--panel-2);
-  color: var(--muted);
-  border: 2px solid var(--line);
-  padding: 6px 10px;
-  cursor: pointer;
-}
-.lang-toggle .sep { margin: 0 6px; opacity: 0.5; }
-.lang-toggle [data-lang].active { color: var(--pink); }
 
 /* ---------- hero ---------- */
 .hero {
@@ -323,8 +312,7 @@ main { max-width: 980px; margin: 0 auto; padding: 0 18px; }
 @media (max-width: 640px) {
   body { font-size: 20px; }
   .nav { display: none; }
-  .lang-toggle { margin-left: auto; }
-  .grid-2, .grid-3, .projects-grid { grid-template-columns: 1fr; }
+    .grid-2, .grid-3, .projects-grid { grid-template-columns: 1fr; }
   .hero-name { font-size: 20px; }
   .section-title { font-size: 21px; }
 }
