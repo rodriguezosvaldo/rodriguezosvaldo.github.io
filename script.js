@@ -56,7 +56,7 @@ const I18N = {
   en: {
     "nav.about": "About", "nav.experience": "Experience", "nav.projects": "Projects",
     "nav.skills": "Skills", "nav.contact": "Contact",
-    "hero.role": "Computer Science Student · Software Developer",
+    "hero.role": "Computer Science Student",
     "hero.tag": "From building hotels to building software.",
     "hero.cta1": "View projects", "hero.cta2": "Contact me",
     "about.title": "About me",
@@ -101,7 +101,7 @@ const I18N = {
   es: {
     "nav.about": "Sobre mí", "nav.experience": "Experiencia", "nav.projects": "Proyectos",
     "nav.skills": "Habilidades", "nav.contact": "Contacto",
-    "hero.role": "Estudiante de Ciencias de la Computación · Desarrollador de software",
+    "hero.role": "Estudiante de Ciencias de la Computación",
     "hero.tag": "De construir hoteles a construir software.",
     "hero.cta1": "Ver proyectos", "hero.cta2": "Contáctame",
     "about.title": "Sobre mí",
@@ -275,16 +275,6 @@ applyLang();
     r(0, 0, W, 2, "#1a1429");
   }
 
-  function painting() {
-    r(12, 16, 42, 38, "#15111f");          // shadow
-    r(14, 14, 40, 36, "#efe9f2");          // canvas
-    r(14, 14, 40, 1, "#ffffff");
-    // orange sun, one dark brush stroke, a few drips
-    r(26, 22, 14, 12, "#ff8a3d"); r(28, 20, 10, 16, "#ff8a3d"); r(30, 24, 6, 6, "#ffb057");
-    r(18, 38, 30, 2, "#1b1b22"); r(42, 19, 2, 12, "#1b1b22");
-    [[20, "#2f6fd6"], [27, "#ff4f8b"], [34, "#2f6fd6"], [45, "#ffd23f"]].forEach(([x, c], k) => r(x, 40, 1, 4 + (k % 3) * 2, c));
-  }
-
   function shelf(f) {
     const blk = "#14111c", blk2 = "#221d2e";
     // frame posts and top board
@@ -299,12 +289,6 @@ applyLang();
     };
     [[48, 64], [52, 60], [56, 57], [60, 61], [55, 65], [50, 67], [59, 66], [62, 64], [53, 63]].forEach(([x, y], k) => leafAt(x, y, k));
     [[49, 72], [48, 77], [47, 82], [61, 72], [62, 77]].forEach(([x, y], k) => { r(x + 1, y - 3, 1, 3, "#2f7d4c"); leafAt(x, y, k + 3); });
-    // snake plant in a dark pot
-    r(66, 71, 10, 7, "#3a3546"); r(65, 70, 12, 2, "#4a4458");
-    [[67, 58], [69, 54], [71, 57], [73, 60]].forEach(([x, top]) => {
-      r(x, top, 2, 70 - top, "#3f8f5c"); r(x, top + 2, 1, 68 - top, "#a8c66c"); px(x, top - 1, "#3f8f5c");
-      for (let y = top + 3; y < 69; y += 3) px(x + 1, y, "#2b6b44");
-    });
     // lava lamp: silver base, purple glass, moving blobs
     r(82, 74, 14, 4, "#b8bccd"); r(83, 70, 12, 4, "#d6d9e6");
     r(84, 52, 10, 18, "#b04fd6"); r(85, 50, 8, 2, "#c46be2"); r(86, 48, 6, 2, "#d6d9e6"); r(87, 46, 4, 2, "#b8bccd");
@@ -333,10 +317,6 @@ applyLang();
     // lower shelf glow from the led strip under the top shelf
     ctx.fillStyle = "rgba(255,226,170,0.20)"; ctx.fillRect(46, 84, 62, 36);
     r(46, 84, 62, 1, "#ffe2aa");
-    // city skyline figurine
-    r(47, 116, 12, 3, "#9ea3b8");
-    [[48, 108, 2], [50, 103, 2], [53, 110, 2], [56, 106, 2]].forEach(([x, y, w]) => r(x, y, w, 116 - y, "#c9cde0"));
-    px(50, 102, "#c9cde0");
     // cactus in white pot
     r(60, 110, 12, 10, "#f2f0f5"); r(59, 109, 14, 2, "#ffffff");
     r(62, 98, 8, 11, "#7fae6a"); r(63, 96, 6, 2, "#7fae6a"); r(64, 95, 4, 1, "#f0a050");
@@ -461,7 +441,6 @@ applyLang();
 
   function draw(f) {
     wall();
-    painting();
     shelf(f);
     desk(f);
     // soft vignette
