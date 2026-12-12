@@ -149,7 +149,8 @@ a { color: var(--blue-2); }
   color: var(--pink-2);
   margin: 0 0 4px;
 }
-.hero-loc { margin: 0 0 12px; color: var(--muted); font-size: 20px; }
+.hero-school { margin-top: -2px; }
+.hero-loc { margin: 4px 0 12px; color: var(--muted); font-size: 20px; }
 .hero-tag { margin: 0 0 20px; font-size: 22px; color: var(--blue-2); }
 .cursor { animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
