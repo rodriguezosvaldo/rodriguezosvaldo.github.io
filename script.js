@@ -25,21 +25,73 @@ const CONTACT = {
 //   repo: "https://github.com/rodriguezosvaldo/...", // optional
 //   demo: "https://...",                             // optional
 // },
-const PROJECTS = [];
+const PROJECTS = [
+  {
+    title: "LARRI BlackBelt Printer Monitoring System",
+    description: "Most of my LARRI work (89+ commits): ESP32 firmware, alerting, watchdog, calibration, a digital twin, a SQLite database and printer macros.",
+    tags: ["C++/ESP32-S3", "Python", "HX711", "Duet 3"],
+    repo: "https://github.com/rodriguezosvaldo/LARRI_BlackbeltPrinter",
+  },
+  {
+    title: "Spaghetti Failure Detection Model",
+    description: "Training and evaluation pipeline for an ML model that detects spaghetti printing on industrial 3D printers.",
+    tags: ["Python", "TensorFlow/Keras", "EfficientNet-B0"],
+    repo: "https://github.com/rodriguezosvaldo/EfficientNet_model",
+  },
+  {
+    title: "DroneDockOptimizer",
+    description: "Open-source tool from my MetroSafe research, in active development for wider use by the optimization community.",
+    tags: ["Python", "PuLP/HiGHS", "FastAPI", "JavaScript"],
+    repo: "https://github.com/rodriguezosvaldo/DroneDockOptimizer",
+  },
+  {
+    title: "Debh Nails",
+    description: "Website for a nail salon.",
+    tags: ["HTML", "Tailwind CSS", "JavaScript"],
+    repo: "https://github.com/rodriguezosvaldo/DebhNails",
+    demo: "https://debhnails.com/",
+  },
+  {
+    title: "Solvio",
+    description: "Personal finance app.",
+    tags: ["React", "Supabase", "Gemini API"],
+    repo: "https://github.com/rodriguezosvaldo/Solvio",
+  },
+  {
+    title: "Movies Game",
+    description: "Interactive game.",
+    tags: ["Python", "Tkinter"],
+    repo: "https://github.com/rodriguezosvaldo/MoviesGame",
+  },
+];
 const EMPTY_SLOTS = 3; // placeholder cards shown while PROJECTS is empty
 
 // ---------- 3. Skills ----------
 const SKILLS = [
-  { name: "JavaScript", icon: "{ }", group: "lang" },
-  { name: "HTML", icon: "</>", group: "lang" },
-  { name: "CSS", icon: "#", group: "lang" },
-  { name: "Tailwind CSS", icon: "~", group: "fw" },
-  { name: "React", icon: "⚛", group: "fw" },
   { name: "Python", icon: "◆", group: "lang" },
-  { name: "Pandas", icon: "▤", group: "data" },
-  { name: "SQL", icon: "▦", group: "data" },
-  { name: "Git", icon: "⎇", group: "tools" },
-  { name: "GitHub", icon: "★", group: "tools" },
+  { name: "C++", icon: "++", group: "lang" },
+  { name: "JavaScript", icon: "{ }", group: "lang" },
+  { name: "SQL", icon: "▦", group: "lang" },
+  { name: "HTML/CSS", icon: "</>", group: "lang" },
+  { name: "ESP32", icon: "▣", group: "embedded" },
+  { name: "PlatformIO", icon: "⚙", group: "embedded" },
+  { name: "Sensors & calibration", icon: "≋", group: "embedded" },
+  { name: "G-code", icon: "G1", group: "embedded" },
+  { name: "REST/JSON APIs", icon: "⇄", group: "backend" },
+  { name: "FastAPI", icon: "⚡", group: "backend" },
+  { name: "Alerting pipelines", icon: "!", group: "backend" },
+  { name: "Watchdog/failover", icon: "◉", group: "backend" },
+  { name: "Docker", icon: "▤", group: "backend" },
+  { name: "Git/GitHub", icon: "⎇", group: "backend" },
+  { name: "TensorFlow/Keras", icon: "◈", group: "ai" },
+  { name: "PyTorch", icon: "✸", group: "ai" },
+  { name: "Computer vision", icon: "◎", group: "ai" },
+  { name: "Pandas", icon: "▥", group: "ai" },
+  { name: "MIP optimization", icon: "∑", group: "ai" },
+  { name: "React", icon: "⚛", group: "web" },
+  { name: "Vue.js", icon: "V", group: "web" },
+  { name: "Tailwind CSS", icon: "~", group: "web" },
+  { name: "Supabase", icon: "▲", group: "web" },
 ];
 const SOFT = [
   "Problem Solving",
@@ -56,11 +108,12 @@ const TEXT = {
   "proj.empty.title": "Empty slot",
   "proj.empty.desc": "A new project is loading...",
   "proj.code": "Code",
-  "proj.demo": "Demo",
+  "proj.demo": "Live site",
   "skills.group.lang": "language",
-  "skills.group.fw": "framework",
-  "skills.group.data": "data",
-  "skills.group.tools": "tools",
+  "skills.group.embedded": "embedded",
+  "skills.group.backend": "backend",
+  "skills.group.ai": "AI / data",
+  "skills.group.web": "web",
   "contact.resume": "Resume",
 };
 const t = (key) => TEXT[key] || key;

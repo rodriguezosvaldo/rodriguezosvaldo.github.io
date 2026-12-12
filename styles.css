@@ -322,3 +322,6 @@ main { max-width: 980px; margin: 0 auto; padding: 0 18px; }
 }
 
 .contact-mail { width: 100%; margin: 10px 0 0; color: var(--muted); font-size: 20px; }
+
+.card-link { color: var(--blue-2); text-decoration: none; font-family: var(--font-title); font-size: 11px; }
+.card-link:hover { color: var(--pink); }
