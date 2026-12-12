@@ -318,11 +318,11 @@ applyLang();
     ctx.fillStyle = "rgba(255,226,170,0.20)"; ctx.fillRect(46, 84, 62, 36);
     r(46, 84, 62, 1, "#ffe2aa");
     // cactus in white pot
-    r(60, 110, 12, 10, "#f2f0f5"); r(59, 109, 14, 2, "#ffffff");
-    r(62, 98, 8, 11, "#7fae6a"); r(63, 96, 6, 2, "#7fae6a"); r(64, 95, 4, 1, "#f0a050");
-    for (let y = 97; y < 108; y += 2) { px(62, y, "#e9f2d8"); px(69, y + 1, "#e9f2d8"); px(65, y, "#5d8a4c"); }
+    r(53, 110, 12, 10, "#f2f0f5"); r(52, 109, 14, 2, "#ffffff");
+    r(55, 98, 8, 11, "#7fae6a"); r(56, 96, 6, 2, "#7fae6a"); r(57, 95, 4, 1, "#f0a050");
+    for (let y = 97; y < 108; y += 2) { px(55, y, "#e9f2d8"); px(62, y + 1, "#e9f2d8"); px(58, y, "#5d8a4c"); }
     // black bar with three figures stacked on it: Naruto, Luffy and Cartman
-    r(81, 85, 3, 35, "#0e0c14");
+    r(76, 85, 3, 35, "#0e0c14");
     const figs = {
       Y: "#ffd23f", G: "#9aa0ae", g: "#5d6272", S: "#f6d0a0", b: "#3a8ee6", O: "#ff8a2a", K: "#26222e",
       T: "#e2c27a", R: "#e0403a", W: "#ffffff", B: "#3a62c8", C: "#3ac0e6", y: "#ffe066", k: "#111111",
@@ -340,7 +340,7 @@ applyLang();
       "..OOOOOO..",
       "..OO..OO..",
       "..KK..KK..",
-    ], 77, 86);
+    ], 72, 86);
     sprite([
       "...TTTT...",
       "..TRRRRT..",
@@ -353,7 +353,7 @@ applyLang();
       "..yyyyyy..",
       "..BBBBBB..",
       "..SS..SS..",
-    ], 77, 97);
+    ], 72, 97);
     sprite([
       "....yy....",
       "..CCCCCC..",
@@ -366,9 +366,9 @@ applyLang();
       "RRRRkRRRRR",
       "RRRRRRRRRR",
       ".RRRRRRRR.",
-    ], 77, 108);
+    ], 72, 108);
     // mac mini
-    r(94, 114, 14, 6, "#c9ccd8"); r(94, 114, 14, 1, "#e6e8f0"); r(95, 118, 2, 1, "#7d8096");
+    r(88, 114, 14, 6, "#c9ccd8"); r(88, 114, 14, 1, "#e6e8f0"); r(89, 118, 2, 1, "#7d8096");
     // light bar above the monitor and its warm light
     const glow = ctx.createRadialGradient(166, 62, 4, 166, 100, 120);
     glow.addColorStop(0, "rgba(255,226,180,0.28)"); glow.addColorStop(1, "rgba(255,226,180,0)");
