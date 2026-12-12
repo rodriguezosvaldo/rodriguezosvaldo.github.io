@@ -326,3 +326,5 @@ main { max-width: 980px; margin: 0 auto; padding: 0 18px; }
 
 .card-link { color: var(--blue-2); text-decoration: none; font-family: var(--font-title); font-size: 11px; }
 .card-link:hover { color: var(--pink); }
+
+.resume-note { color: var(--muted); margin: 24px 0 12px; }

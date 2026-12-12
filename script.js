@@ -12,7 +12,7 @@ const CONTACT = {
   github: "https://github.com/rodriguezosvaldo",
   linkedin: "https://www.linkedin.com/in/rodriguezosvaldo/",
   email: "rodriguezosvaldo.jobs@gmail.com",
-  resume: "", // e.g. "assets/resume.pdf"
+  resume: "assets/Osvaldo-Rodriguez-Resume.pdf",
 };
 
 // ---------- 2. Projects ----------
