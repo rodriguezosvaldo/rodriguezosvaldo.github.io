@@ -404,3 +404,17 @@ renderContact();
   draw(frame);
   if (!reduce) setInterval(() => { frame++; draw(frame); }, 250);
 })();
+
+/* Mobile menu: open and close the nav from the MENU button */
+(function navMenu() {
+  const btn = document.getElementById("navToggle");
+  const nav = document.getElementById("siteNav");
+  if (!btn || !nav) return;
+  const bar = btn.closest(".topbar");
+  const setOpen = open => {
+    bar.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", String(open));
+  };
+  btn.addEventListener("click", () => setOpen(!bar.classList.contains("open")));
+  nav.addEventListener("click", e => { if (e.target.closest("a")) setOpen(false); });
+})();
